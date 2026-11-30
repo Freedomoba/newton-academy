@@ -50,6 +50,9 @@ define('ADMIN_PASSWORD', 'Newton2026!');
 // Meta Ads Tracking Pixel
 define('META_PIXEL_ID', '2445154982353284');
 
+// Deployment Webhook Secret (for automatic GitHub -> Ubuntu server sync)
+define('DEPLOY_SECRET', 'NewtonDeploy2026!');
+
 // Base URL (leave empty to auto-detect)
 define('BASE_URL', '');
 
