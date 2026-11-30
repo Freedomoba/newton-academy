@@ -47,6 +47,9 @@ define('PAYSTACK_SECRET_KEY', '');
 // Admin Dashboard Password (change to your preferred secure password)
 define('ADMIN_PASSWORD', 'Newton2026!');
 
+// Meta Ads Tracking Pixel
+define('META_PIXEL_ID', '2445154982353284');
+
 // Base URL (leave empty to auto-detect)
 define('BASE_URL', '');
 

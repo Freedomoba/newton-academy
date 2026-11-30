@@ -76,6 +76,23 @@ require_once __DIR__ . '/config.php';
     }
 </style>
     <link rel="stylesheet" href="assets/css/animations.css">
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2445154982353284');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2445154982353284&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
 </head>
 <body class="bg-[#f1f5f9] text-[#1e293b] font-sans antialiased selection:bg-[#005f5a] selection:text-white pb-24 sm:pb-0">
 
@@ -1188,6 +1205,7 @@ require_once __DIR__ . '/config.php';
                 localStorage.setItem('newton_phone', phone);
             } catch (err) {}
 
+            if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: 'Virtual Conference Delegate' }); }
             const formData = new FormData(form);
 
             try {
