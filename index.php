@@ -1206,7 +1206,27 @@ require_once __DIR__ . '/config.php';
             } catch (err) {}
 
             if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: 'Virtual Conference Delegate' }); }
+
+            // Extract traffic source & place attribution
+            const urlParams = new URLSearchParams(window.location.search);
+            let trafficSource = urlParams.get('utm_source') || urlParams.get('source') || urlParams.get('ref') || '';
+            if (!trafficSource && urlParams.get('fbclid')) {
+                trafficSource = 'Meta Ads';
+            }
+            if (!trafficSource) {
+                const ref = (document.referrer || '').toLowerCase();
+                if (ref.includes('whatsapp') || ref.includes('wa.me')) trafficSource = 'WhatsApp';
+                else if (ref.includes('facebook') || ref.includes('fb.com')) trafficSource = 'Meta Ads';
+                else if (ref.includes('instagram')) trafficSource = 'Instagram';
+                else if (ref.includes('twitter') || ref.includes('t.co') || ref.includes('x.com')) trafficSource = 'Twitter / X';
+                else if (ref.includes('tiktok')) trafficSource = 'TikTok';
+                else if (ref.includes('google')) trafficSource = 'Google';
+                else trafficSource = localStorage.getItem('newton_traffic_source') || 'Direct / Organic';
+            }
+            try { localStorage.setItem('newton_traffic_source', trafficSource); } catch(e) {}
+
             const formData = new FormData(form);
+            formData.append('source', trafficSource);
 
             try {
                 const response = await fetch('api/optin.php', {
@@ -1222,7 +1242,11 @@ require_once __DIR__ . '/config.php';
                     alertBox.classList.remove('hidden');
 
                     setTimeout(() => {
-                        window.location.href = data.redirect;
+                        let target = data.redirect || 'thank-you.php';
+                        if (trafficSource && !target.includes('source=')) {
+                            target += (target.includes('?') ? '&' : '?') + 'source=' + encodeURIComponent(trafficSource) + '&utm_source=' + encodeURIComponent(trafficSource);
+                        }
+                        window.location.href = target;
                     }, 600);
                 } else {
                     throw new Error(data.message || 'An error occurred during registration. Please try again.');

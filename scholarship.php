@@ -915,6 +915,23 @@
                 if (form) {
                     const fd = new FormData(form);
                     fd.append('app_id', appId);
+
+                    // Extract & preserve traffic source
+                    const urlParams = new URLSearchParams(window.location.search);
+                    let trafficSource = urlParams.get('utm_source') || urlParams.get('source') || urlParams.get('ref') || '';
+                    if (!trafficSource && urlParams.get('fbclid')) trafficSource = 'Meta Ads';
+                    if (!trafficSource) trafficSource = localStorage.getItem('newton_traffic_source') || '';
+                    if (!trafficSource) {
+                        const ref = (document.referrer || '').toLowerCase();
+                        if (ref.includes('whatsapp') || ref.includes('wa.me')) trafficSource = 'WhatsApp';
+                        else if (ref.includes('facebook') || ref.includes('fb.com')) trafficSource = 'Meta Ads';
+                        else if (ref.includes('instagram')) trafficSource = 'Instagram';
+                        else if (ref.includes('google')) trafficSource = 'Google';
+                        else trafficSource = 'Direct / Organic';
+                    }
+                    try { localStorage.setItem('newton_traffic_source', trafficSource); } catch(e) {}
+                    fd.append('source', trafficSource);
+
                     fetch('api/scholarship.php', { method: 'POST', body: fd }).catch(function() {});
                 }
             } catch (err) {}
@@ -1023,6 +1040,23 @@
                     try {
                         const fd = new FormData(form);
                         fd.append('app_id', appId);
+
+                        // Extract & preserve traffic source
+                        const urlParams = new URLSearchParams(window.location.search);
+                        let trafficSource = urlParams.get('utm_source') || urlParams.get('source') || urlParams.get('ref') || '';
+                        if (!trafficSource && urlParams.get('fbclid')) trafficSource = 'Meta Ads';
+                        if (!trafficSource) trafficSource = localStorage.getItem('newton_traffic_source') || '';
+                        if (!trafficSource) {
+                            const ref = (document.referrer || '').toLowerCase();
+                            if (ref.includes('whatsapp') || ref.includes('wa.me')) trafficSource = 'WhatsApp';
+                            else if (ref.includes('facebook') || ref.includes('fb.com')) trafficSource = 'Meta Ads';
+                            else if (ref.includes('instagram')) trafficSource = 'Instagram';
+                            else if (ref.includes('google')) trafficSource = 'Google';
+                            else trafficSource = 'Direct / Organic';
+                        }
+                        try { localStorage.setItem('newton_traffic_source', trafficSource); } catch(e) {}
+                        fd.append('source', trafficSource);
+
                         fetch('api/scholarship.php', { method: 'POST', body: fd }).catch(function() {});
                     } catch (e) {}
 

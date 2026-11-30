@@ -45,10 +45,10 @@ if (!$isAuthorized) {
 $projectDir = realpath(__DIR__ . '/..');
 chdir($projectDir);
 
-// Execute git pull
+// Execute git pull with safe.directory override to prevent dubious ownership errors across web server users
 $output = [];
 $returnCode = 0;
-$command = 'git pull origin main 2>&1';
+$command = 'git -c safe.directory=* pull origin main 2>&1';
 
 exec($command, $output, $returnCode);
 
