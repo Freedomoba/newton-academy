@@ -10,14 +10,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        heading: ['Barlow Semi Condensed', 'Roboto Condensed', 'sans-serif'],
+                        heading: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -37,10 +37,10 @@
     </script>
     <style>
         body, p, li { font-family: 'Inter', sans-serif; line-height: 1.625; }
-        h1, h2, h3, h4, button, .font-heading { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; }
+        h1, h2, h3, h4, button, .font-heading { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
         .brand-shadow { box-shadow: 0 20px 40px -15px rgba(0, 95, 90, 0.15); }
-            h1 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.028em !important; line-height: 1.07 !important; }
-        h2, h3, h4 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.02em !important; line-height: 1.1 !important; }
+            h1 { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; line-height: 1.12; }
+        h2, h3, h4 { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; line-height: 1.15; }
     </style>
     <link rel="stylesheet" href="assets/css/animations.css">
     <!-- Meta Pixel Code -->
