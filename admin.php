@@ -224,8 +224,8 @@ function getSourceBadge($source) {
     }
 }
 
-// Helper to format Nigerian phone numbers for 1-tap WhatsApp chat
-function getWhatsAppUrl($phone, $name = '') {
+// Helper to format Nigerian phone numbers for 1-tap WhatsApp chat & Group Invites
+function getWhatsAppUrl($phone, $name = '', $mode = 'group_invite') {
     $clean = preg_replace('/[^0-9]/', '', $phone ?? '');
     if (strpos($clean, '234') === 0) {
         // already has country code
@@ -234,8 +234,15 @@ function getWhatsAppUrl($phone, $name = '') {
     } elseif (strlen($clean) === 10) {
         $clean = '234' . $clean;
     }
-    $greeting = "Hello " . ($name ?: 'there') . ", this is the Newton Academy Admissions Board regarding your scholarship & tech conference registration.";
-    return "https://wa.me/{$clean}?text=" . urlencode($greeting);
+    $firstName = trim(explode(' ', trim($name ?: ''))[0] ?? '') ?: 'there';
+    $groupLink = defined('WHATSAPP_WAITLIST_LINK') ? WHATSAPP_WAITLIST_LINK : 'https://chat.whatsapp.com/IlBSRH766nc08kr2lsGaBi';
+
+    if ($mode === 'scholarship') {
+        $greeting = "Hello {$firstName}, this is Freedom from the Newton Academy Admissions Board regarding your scholarship & tech conference registration.";
+    } else {
+        $greeting = "Hi {$firstName}, I am Freedom from Newton Academy. You showed interest in our upcoming Digital & Financial Literacy Conference (19th Dec, 12pm WAT) — kindly join the official conference WhatsApp group with the link below so you don't miss your live link & updates:\n\n{$groupLink}";
+    }
+    return "https://wa.me/{$clean}?text=" . rawurlencode($greeting);
 }
 
 // ==========================================
@@ -808,8 +815,8 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                             <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                                 <div class="flex items-center gap-1.5">
                                     <?php if ($leadPhone): ?>
-                                        <a href="<?php echo $waUrl; ?>" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
-                                            <span>💬 WhatsApp</span>
+                                        <a href="<?php echo $waUrl; ?>" target="_blank" title="Send personalized WhatsApp group invite" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+                                            <span>💬 Invite to Group</span>
                                         </a>
                                         <a href="tel:<?php echo htmlspecialchars($leadPhone); ?>" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">
                                             <span>📞 Call</span>
@@ -868,7 +875,10 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                                     </span>
                                 </td>
                                 <td class="p-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">📍 <?php echo htmlspecialchars($leadLoc); ?></span></td>
-                                <td class="p-3.5 text-right">
+                                <td class="p-3.5 text-right whitespace-nowrap">
+                                    <?php if ($leadPhone): ?>
+                                        <a href="<?php echo $waUrl; ?>" target="_blank" title="Send personalized WhatsApp group invite" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm mr-2">💬 Invite to Group</a>
+                                    <?php endif; ?>
                                     <form method="POST" action="admin.php" onsubmit="return confirm('Delete delegate record for <?php echo htmlspecialchars($leadEmail); ?>?');" class="inline">
                                         <input type="hidden" name="action" value="delete_single">
                                         <input type="hidden" name="target_table" value="conference">
@@ -900,8 +910,7 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                         $appLoc = $app['Location'] ?? 'Lagos, Nigeria';
                         $paymentStatus = trim($app['Payment Status'] ?? 'Pending Payment');
                         $isPaid = (strpos(strtolower($paymentStatus), 'paid') !== false);
-                        $srcBadge = getSourceBadge($app['Source'] ?? '');
-                        $waUrl = getWhatsAppUrl($appPhone, $appName);
+                        $waUrl = getWhatsAppUrl($appPhone, $appName, 'scholarship');
                     ?>
                         <div class="scholarship-card p-4 space-y-3" id="card-sch-<?php echo htmlspecialchars($appId); ?>" data-search="<?php echo htmlspecialchars(strtolower($appName . ' ' . $appEmail . ' ' . $appId . ' ' . $appPhone . ' ' . $appProgramme . ' ' . $srcBadge['name'])); ?>" data-source="<?php echo $srcBadge['key']; ?>" data-status="<?php echo $isPaid ? 'paid' : 'pending'; ?>">
                             <div class="flex items-start justify-between gap-2">

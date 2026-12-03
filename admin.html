@@ -674,6 +674,7 @@
 
                 const source = row[5] || 'WhatsApp';
                 const place = row[6] || 'Lagos, Nigeria';
+                const waInviteUrl = getWhatsAppGroupInviteUrl(row[3] || '', row[1] || '');
 
                 // Mobile Card
                 cardsHtml += `<div class="p-3.5 space-y-2 ${isDupe ? 'bg-amber-50/50' : ''}">
@@ -694,11 +695,14 @@
                         </span>
                     </div>
 
-                    <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono pt-1.5 border-t border-slate-100">
-                        <button onclick="deleteSingleRecord('${escapeHtml(email)}', 'delegates')" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 transition-colors inline-flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            <span>Delete</span>
-                        </button>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 font-mono pt-1.5 border-t border-slate-100">
+                        <div class="flex items-center gap-1.5">
+                            ${waInviteUrl ? `<a href="${waInviteUrl}" target="_blank" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-sans font-bold">💬 Invite to Group</a>` : ''}
+                            <button onclick="deleteSingleRecord('${escapeHtml(email)}', 'delegates')" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 transition-colors inline-flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                <span>Delete</span>
+                            </button>
+                        </div>
                         <span>${escapeHtml(row[3] || '-')}</span>
                         <span>${escapeHtml(row[0] || '-')}</span>
                     </div>
@@ -721,7 +725,8 @@
                         </span>
                     </td>
                     <td class="p-3.5 text-center">${isDupe ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Duplicate</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Unique</span>'}</td>
-                    <td class="p-3.5 text-right">
+                    <td class="p-3.5 text-right whitespace-nowrap">
+                        ${waInviteUrl ? `<a href="${waInviteUrl}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold mr-1.5">💬 Invite to Group</a>` : ''}
                         <button onclick="deleteSingleRecord('${escapeHtml(email)}', 'delegates')" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 transition-colors inline-flex items-center gap-1">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                             <span>Delete</span>
@@ -949,6 +954,17 @@
                 const matchP = !placeFilter || text.includes(placeFilter);
                 row.style.display = (matchQ && matchD && matchP) ? '' : 'none';
             }
+        }
+
+        function getWhatsAppGroupInviteUrl(phone, name) {
+            let clean = String(phone || '').replace(/[^0-9]/g, '');
+            if (!clean) return '';
+            if (clean.startsWith('0')) clean = '234' + clean.slice(1);
+            else if (clean.length === 10) clean = '234' + clean;
+            const firstName = String(name || '').trim().split(/\s+/)[0] || 'there';
+            const groupLink = 'https://chat.whatsapp.com/IlBSRH766nc08kr2lsGaBi';
+            const msg = `Hi ${firstName}, I am Freedom from Newton Academy. You showed interest in our upcoming Digital & Financial Literacy Conference (19th Dec, 12pm WAT) — kindly join the official conference WhatsApp group with the link below so you don't miss your live link & updates:\n\n${groupLink}`;
+            return `https://wa.me/${clean}?text=${encodeURIComponent(msg)}`;
         }
 
         function escapeHtml(str) {

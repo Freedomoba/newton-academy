@@ -111,14 +111,27 @@
 
     <!-- HERO SECTION: High-Converting AIDA Layout -->
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-12 lg:gap-y-6 items-start">
             
-            <!-- Left: Hero Headline & Direct Proposition -->
-            <div class="lg:col-span-7 space-y-6 pt-1">
+            <!-- Left Row 1: Psychological Headline & Conference Flyer Graphic -->
+            <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-5 pt-1 order-1">
                 
-                <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-                    Digital and Financial Literacy: <span class="bg-gradient-to-r from-[#005f5a] via-teal-700 to-[#004d49] text-transparent bg-clip-text">Building Your Brand,</span> Growing Your Business and <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-transparent bg-clip-text">Using AI to Get Ahead</span>
+                <h1 class="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                    Stop Entering Another Year Underpaid: <span class="bg-gradient-to-r from-[#005f5a] via-teal-700 to-[#004d49] text-transparent bg-clip-text">Discover How You Can Make the Best Out of Your Skills,</span> Your Brand &amp; <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-transparent bg-clip-text">AI Before 2027</span>
                 </h1>
+
+                <!-- Official Conference Flyer Graphic -->
+                <div class="rounded-3xl overflow-hidden border border-slate-200 bg-white brand-shadow">
+                    <picture>
+                        <source srcset="assets/images/conference_flyer_dec19.webp" type="image/webp">
+                        <img src="assets/images/conference_flyer_dec19.png" alt="Newton Academy From Skill to Income Conference — 19th Dec 2026 Live Online" width="1080" height="1349" loading="eager" fetchpriority="high" decoding="async" class="w-full h-auto block">
+                    </picture>
+                </div>
+
+            </div>
+
+            <!-- Left Row 2 (Appears after Form on Mobile): Subheadings, Tracks & Virtual Preview -->
+            <div class="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-6 order-3">
 
                 <p class="text-xs sm:text-sm md:text-base lg:text-lg text-slate-600 leading-relaxed font-normal">
                     A premier virtual gathering curated for ambitious women who are done being undervalued in this economy. Join leading female founders, growth architects, and AI practitioners to learn how to turn your expertise into consistent revenue, build an authoritative brand, and execute at 5x speed using modern Artificial Intelligence.
@@ -180,8 +193,8 @@
 
             </div>
 
-            <!-- Right: Registration Form (Sticky App-like Card) -->
-            <div id="register" class="lg:col-span-5 sticky top-24">
+            <!-- Right (Appears immediately after Headline & Image on Mobile): Registration Form -->
+            <div id="register" class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24 self-start order-2">
                 <!-- Soft Subtle Ambient Glow (Reduced Opacity) -->
                 <div class="absolute -inset-1 bg-gradient-to-r from-[#005f5a]/25 via-amber-400/20 to-[#005f5a]/25 rounded-3xl blur-md pointer-events-none"></div>
 
