@@ -107,14 +107,19 @@ require_once __DIR__ . '/config.php';
 </head>
 <body class="bg-white text-[#1e293b] font-sans antialiased selection:bg-[#005f5a] selection:text-white">
 
-    <header class="border-b border-slate-200/90 bg-white/95 backdrop-blur-md md:sticky md:top-0 z-40">
+    <header class="border-b-2 border-amber-400/70 bg-gradient-to-r from-[#003835] via-[#004d49] to-[#005f5a] shadow-md md:sticky md:top-0 z-40">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-3">
             <a href="index.php" class="flex items-center shrink-0">
-                <img src="assets/logo.png" alt="<?php echo ACADEMY_NAME; ?>" class="h-8 sm:h-11 w-auto max-w-[135px] sm:max-w-none object-contain">
+                <img src="assets/logo.png" alt="<?php echo ACADEMY_NAME; ?>" class="h-8 sm:h-11 w-auto max-w-[135px] sm:max-w-none object-contain brightness-0 invert">
             </a>
 
             <!-- Quick Action Button -->
-            <div class="flex items-center shrink-0">
+            <div class="flex items-center gap-5 shrink-0">
+                <nav class="hidden sm:flex items-center gap-5 text-xs font-semibold text-teal-100">
+                    <a href="#tracks" class="hover:text-amber-300 transition-colors">Tracks</a>
+                    <a href="#features-bonuses" class="hover:text-amber-300 transition-colors">Bonuses</a>
+                    <a href="scholarship.php" class="hover:text-amber-300 transition-colors">Scholarship</a>
+                </nav>
                 <a href="#register" class="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-600 hover:to-yellow-500 text-slate-950 font-black text-[11px] sm:text-xs px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full gold-glow transition-all transform active:scale-95 text-center whitespace-nowrap">
                     Reserve Pass
                 </a>
