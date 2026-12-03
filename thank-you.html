@@ -39,6 +39,8 @@
         body, p, li { font-family: 'Inter', sans-serif; line-height: 1.625; }
         h1, h2, h3, h4, button, .font-heading { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; }
         .brand-shadow { box-shadow: 0 20px 40px -15px rgba(0, 95, 90, 0.15); }
+            h1 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.028em !important; line-height: 1.07 !important; }
+        h2, h3, h4 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.02em !important; line-height: 1.1 !important; }
     </style>
     <link rel="stylesheet" href="assets/css/animations.css">
     <!-- Meta Pixel Code -->

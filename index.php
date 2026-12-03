@@ -85,7 +85,9 @@ require_once __DIR__ . '/config.php';
         72% { stroke-dashoffset: 0; opacity: 1; }
         100% { stroke-dashoffset: -300; opacity: 0.35; }
     }
-</style>
+        h1 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.028em !important; line-height: 1.07 !important; }
+        h2, h3, h4 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.02em !important; line-height: 1.1 !important; }
+    </style>
     <link rel="stylesheet" href="assets/css/animations.css">
     <!-- Meta Pixel Code -->
     <script>
@@ -135,7 +137,7 @@ require_once __DIR__ . '/config.php';
             <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-5 pt-1 order-1">
                 
                 <div class="text-center">
-                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-[3.1rem] font-bold text-slate-900 tracking-tight leading-[1.12] text-center">
+                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-[3.1rem] font-bold text-slate-900 tracking-[0.028em] leading-[1.12] text-center">
                         Stop Entering Another Year Underpaid: <span class="bg-gradient-to-r from-[#005f5a] via-teal-700 to-[#004d49] text-transparent bg-clip-text">Discover How You Can Make the Best Out of Your Skills,</span> Your Brand &amp; <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-transparent bg-clip-text">AI Before 2027</span>
                     </h1>
                     <svg class="mx-auto w-56 sm:w-80 h-5 mt-2 block overflow-visible" viewBox="0 0 280 22" fill="none" aria-hidden="true">
@@ -238,7 +240,7 @@ require_once __DIR__ . '/config.php';
                             <span class="inline-block bg-amber-400 text-slate-950 font-bold text-[10px] sm:text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">
                                 Step 1 &bull; Free Virtual Registration
                             </span>
-                            <h2 class="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+                            <h2 class="font-heading text-xl sm:text-2xl font-bold text-white tracking-[0.02em]">
                                 Reserve Your Delegate Pass
                             </h2>
                             <p class="text-xs sm:text-sm text-teal-100 mt-1.5 leading-relaxed">
@@ -342,7 +344,7 @@ require_once __DIR__ . '/config.php';
         <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-5">
-                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white font-heading leading-tight">
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-[0.02em] text-white font-heading leading-[1.1]">
                         Championing Women, Girls &amp; Inclusive Digital Leadership
                     </h2>
                     
@@ -411,7 +413,7 @@ require_once __DIR__ . '/config.php';
             
             <!-- Section Header -->
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="font-heading text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-snug">
+                <h2 class="font-heading text-2xl sm:text-4xl font-bold text-slate-900 tracking-[0.02em] leading-[1.1]">
                     Real Experiences from <span class="text-[#005f5a] underline decoration-amber-400 decoration-4 underline-offset-8">Ambitious Women & Founders</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
@@ -512,7 +514,7 @@ require_once __DIR__ . '/config.php';
         <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <!-- Section Header (NO PREHEADING) -->
             <div class="text-center max-w-3xl mx-auto">
-                <h2 class="text-2xl sm:text-4xl font-bold text-white font-heading tracking-tight leading-tight">
+                <h2 class="text-2xl sm:text-4xl font-bold text-white font-heading tracking-[0.02em] leading-[1.1]">
                     Here's what people are saying about the program
                 </h2>
             </div>

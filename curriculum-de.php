@@ -27,6 +27,8 @@
         .font-heading { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; }
         .brand-shadow { box-shadow: 0 20px 40px -15px rgba(0, 95, 90, 0.15); }
         .gold-glow { box-shadow: 0 10px 30px -8px rgba(245, 158, 11, 0.35); }
+            h1 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.028em !important; line-height: 1.07 !important; }
+        h2, h3, h4 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.02em !important; line-height: 1.1 !important; }
     </style>
     <link rel="stylesheet" href="assets/css/animations.css">
     <!-- Meta Pixel Code -->
@@ -81,7 +83,7 @@
                         Digital Entrepreneurship (Business Innovation)
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold tracking-tight leading-[1.15] font-heading text-white">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold tracking-[0.028em] leading-[1.15] font-heading text-white">
                         Become a World-Class Digital Entrepreneur & Venture Founder
                     </h1>
 
@@ -161,7 +163,7 @@
                 <div class="lg:col-span-7 space-y-8">
                     
                     <div class="space-y-4">
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-heading tracking-tight">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-heading tracking-[0.02em]">
                             Course Overview
                         </h2>
                         
@@ -178,7 +180,7 @@
                     </div>
 
                     <div class="space-y-4 pt-4 border-t border-slate-200">
-                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 font-heading tracking-tight">
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 font-heading tracking-[0.02em]">
                             Learning Outcomes
                         </h3>
                         <ol class="space-y-3 text-xs sm:text-sm text-slate-700 font-sans leading-relaxed list-decimal list-outside pl-5">
@@ -244,7 +246,7 @@
                 <div class="lg:col-span-7 space-y-8">
                     
                     <div>
-                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#003835] font-heading tracking-tight mb-4">
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#003835] font-heading tracking-[0.02em] mb-4">
                             Career Opportunities
                         </h2>
                         <ol class="space-y-2 text-xs sm:text-sm md:text-base text-slate-800 font-sans font-medium list-decimal list-outside pl-5 leading-relaxed">
@@ -259,7 +261,7 @@
                     </div>
 
                     <div class="pt-4 border-t border-slate-200">
-                        <h3 class="text-xl sm:text-2xl font-bold text-[#003835] font-heading tracking-tight mb-3">
+                        <h3 class="text-xl sm:text-2xl font-bold text-[#003835] font-heading tracking-[0.02em] mb-3">
                             Career Pathways
                         </h3>
                         <ol class="space-y-1.5 text-xs sm:text-sm md:text-base text-slate-700 font-sans font-medium list-decimal list-outside pl-5 leading-relaxed">
@@ -345,7 +347,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 font-heading tracking-tight">
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 font-heading tracking-[0.02em]">
                     The 15 Comprehensive Modules of Digital Entrepreneurship & Business Innovation
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 font-sans mt-2">
@@ -374,7 +376,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 1</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Foundations of Digital Entrepreneurship & Commercial Ideation
                             </h3>
                         </div>
@@ -432,7 +434,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 2</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Market Validation, Customer Discovery & Niche Dominance
                             </h3>
                         </div>
@@ -490,7 +492,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 3</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 High-Margin Digital Product Architecture (Info, SaaS, Services)
                             </h3>
                         </div>
@@ -548,7 +550,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 4</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Irresistible Offer Engineering & Value Stacking Psychology
                             </h3>
                         </div>
@@ -606,7 +608,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 5</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Automated Funnel Infrastructure & No-Code Web Systems
                             </h3>
                         </div>
@@ -664,7 +666,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 6</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Applied Generative AI for Solo Enterprise Operations
                             </h3>
                         </div>
@@ -722,7 +724,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 7</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Organic Traffic Engines & Authority Audience Building
                             </h3>
                         </div>
@@ -780,7 +782,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 8</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Paid Customer Acquisition for Scaled Product Sales
                             </h3>
                         </div>
@@ -838,7 +840,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 9</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Email Automation & High-LTV Customer Nurturing
                             </h3>
                         </div>
@@ -896,7 +898,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 10</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 WhatsApp Conversational Commerce & Broadcast Engines
                             </h3>
                         </div>
@@ -954,7 +956,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 11</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Global Payment Systems, Multi-Currency Banking & Taxation
                             </h3>
                         </div>
@@ -1012,7 +1014,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 11</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Outsourcing, AI Team Replacement & Standard Operating Procedures
                             </h3>
                         </div>
@@ -1070,7 +1072,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 12</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Enterprise Growth, Recurring Revenue & Community Monetization
                             </h3>
                         </div>
@@ -1128,7 +1130,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 12</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Pitch Deck Architecture, Capital Raising & Strategic Partnerships
                             </h3>
                         </div>
@@ -1186,7 +1188,7 @@
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 12</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-[1.1]">
                                 Capstone Venture Launch & Commercial Defense
                             </h3>
                         </div>
@@ -1250,7 +1252,7 @@
 
                 <!-- Tutor Bio Column -->
                 <div class="md:col-span-6 space-y-5">
-                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-heading tracking-tight leading-tight">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-heading tracking-[0.02em] leading-[1.1]">
                         Judith Imanai: Seasoned Digital Entrepreneur &amp; FinTech Leader
                     </h2>
                     
@@ -1278,7 +1280,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center mb-12">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#003835] font-heading tracking-tight">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#003835] font-heading tracking-[0.02em]">
                     Do you have worries about why you should learn with Newton Academy?
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 font-sans mt-3 max-w-2xl mx-auto">
@@ -1367,7 +1369,7 @@
                 
                 <!-- Left: Headline & Support Contact Action -->
                 <div class="md:col-span-7 space-y-4 text-center md:text-left">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-slate-950 tracking-tight leading-tight">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-slate-950 tracking-[0.02em] leading-[1.1]">
                         Need Help? Contact us
                     </h2>
                     <p class="text-sm sm:text-base font-semibold text-slate-900 font-sans">

@@ -53,6 +53,8 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
         .brand-shadow {
             box-shadow: 0 25px 50px -15px rgba(0, 95, 90, 0.12);
         }
+            h1 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.028em !important; line-height: 1.07 !important; }
+        h2, h3, h4 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.02em !important; line-height: 1.1 !important; }
     </style>
     <link rel="stylesheet" href="assets/css/animations.css">
     <!-- Meta Pixel Code -->
@@ -114,7 +116,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                 <span class="text-xs font-bold uppercase tracking-wider text-[#005f5a] font-mono block mb-1">
                     Official Candidate Dossier &bull; Ref: <span id="awardeeAppId" class="text-slate-900"><?php echo htmlspecialchars($appId); ?></span>
                 </span>
-                <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug">
+                <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-[0.028em] leading-[1.07]">
                     Finalize Your Enrolment &amp; Secure Your Seat
                 </h1>
                 <p class="text-sm text-slate-600 mt-2 font-sans">
@@ -360,7 +362,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                 
                 <!-- Left: Headline & Support Contact Action -->
                 <div class="md:col-span-7 space-y-4 text-center md:text-left">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-slate-950 tracking-tight leading-tight">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-slate-950 tracking-[0.02em] leading-[1.1]">
                         Need Help? Contact us
                     </h2>
                     <p class="text-sm sm:text-base font-semibold text-slate-900 font-sans">

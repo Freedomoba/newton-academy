@@ -40,6 +40,8 @@
         h1, h2, h3, h4, button, .font-heading { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; }
         .brand-shadow { box-shadow: 0 20px 40px -15px rgba(0, 95, 90, 0.15); }
         .gold-glow { box-shadow: 0 0 35px rgba(229, 169, 60, 0.35); }
+            h1 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.028em !important; line-height: 1.07 !important; }
+        h2, h3, h4 { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; letter-spacing: 0.02em !important; line-height: 1.1 !important; }
     </style>
     <link rel="stylesheet" href="assets/css/animations.css">
     <!-- Meta Pixel Code -->
@@ -95,7 +97,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <h1 class="text-xl sm:text-3xl font-bold tracking-tight font-heading text-white">
+                    <h1 class="text-xl sm:text-3xl font-bold tracking-[0.028em] font-heading text-white">
                         Official Academic Board Endowment &bull; 100% Full Tuition Scholarship
                     </h1>
                     <p class="text-xs sm:text-sm text-teal-100 max-w-2xl mx-auto leading-relaxed">
@@ -118,7 +120,7 @@
             <!-- 2 FLAGSHIP DIPLOMA TRACKS (SHOWN FIRST FOR MAXIMUM CONVERSION) -->
             <div class="space-y-8">
                 <div class="text-center max-w-3xl mx-auto space-y-2 border-b border-slate-200 pb-6">
-                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight font-heading leading-tight">
+                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-[0.02em] font-heading leading-[1.1]">
                         Two Industry-Accredited 3-Month Diploma Programs
                     </h2>
                     <p class="text-slate-600 text-xs sm:text-sm md:text-base font-sans leading-relaxed">
@@ -316,7 +318,7 @@
                     <span>Office of the Academic Board &bull; Newton Academy</span>
                     <span>Classified Dispatch #NA-2026-ADM</span>
                 </div>
-                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight font-heading leading-tight">
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-[0.02em] font-heading leading-[1.1]">
                     Why We Are Awarding 100% Full Tuition Endowments (Worth ₦200,000) To Exactly 50 Ambitious Delegates
                 </h2>
                 <p class="text-xs sm:text-sm md:text-base text-slate-600 font-sans leading-relaxed">
@@ -327,7 +329,7 @@
             <!-- INLINE NARRATIVE 1: AMINAT'S JOURNEY (SINGLE REALISTIC CLOSE SHOT) -->
             <div class="py-10 border-y border-slate-200 space-y-8">
                 <div class="max-w-3xl">
-                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-heading leading-snug">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-heading leading-[1.1]">
                         From Hawking Boiled Corn On Campus To Earning $1,200/Month From Her Living Room
                     </h3>
                 </div>
@@ -365,7 +367,7 @@
             <!-- INLINE NARRATIVE 2: FREEDOM OBANIJESU -->
             <div class="bg-teal-50/50 border-2 border-[#005f5a]/30 rounded-3xl p-6 sm:p-10 space-y-8 my-10">
                 <div class="max-w-3xl">
-                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-heading leading-snug">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-heading leading-[1.1]">
                         From Manual POP Ceiling Laborer Inhaling Dust To AI Product Marketer &amp; Go-To-Market Strategist
                     </h3>
                 </div>
@@ -426,7 +428,7 @@
         </div>
 
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 z-10">
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-heading tracking-tight leading-tight">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-heading tracking-[0.02em] leading-[1.1]">
                 Empowering Women &amp; Girls In Tech To Lead The Global AI Economy
             </h2>
 
@@ -655,7 +657,7 @@
                 
                 <!-- Left: Headline & Support Contact Action -->
                 <div class="md:col-span-7 space-y-4 text-center md:text-left">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-slate-950 tracking-tight leading-tight">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-slate-950 tracking-[0.02em] leading-[1.1]">
                         Need Help? Contact us
                     </h2>
                     <p class="text-sm sm:text-base font-semibold text-slate-900 font-sans">
