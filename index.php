@@ -74,6 +74,17 @@ require_once __DIR__ . '/config.php';
         0% { transform: rotate(0deg); }
         100% { transform: rotate(360deg); }
     }
+    .curvy-underline-path {
+        stroke-dasharray: 300;
+        stroke-dashoffset: 300;
+        animation: curvyLoop 3.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+    }
+    @keyframes curvyLoop {
+        0% { stroke-dashoffset: 300; opacity: 0.35; }
+        38% { stroke-dashoffset: 0; opacity: 1; }
+        72% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: -300; opacity: 0.35; }
+    }
 </style>
     <link rel="stylesheet" href="assets/css/animations.css">
     <!-- Meta Pixel Code -->
@@ -94,7 +105,7 @@ require_once __DIR__ . '/config.php';
     /></noscript>
     <!-- End Meta Pixel Code -->
 </head>
-<body class="bg-[#f1f5f9] text-[#1e293b] font-sans antialiased selection:bg-[#005f5a] selection:text-white pb-24 sm:pb-0">
+<body class="bg-white text-[#1e293b] font-sans antialiased selection:bg-[#005f5a] selection:text-white pb-24 sm:pb-0">
 
     <header class="border-b border-slate-200/90 bg-white/95 backdrop-blur-md sticky top-0 z-40">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-3">
@@ -118,9 +129,21 @@ require_once __DIR__ . '/config.php';
             <!-- Left Row 1: Psychological Headline & Conference Flyer Graphic -->
             <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-5 pt-1 order-1">
                 
-                <h1 class="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-                    Stop Entering Another Year Underpaid: <span class="bg-gradient-to-r from-[#005f5a] via-teal-700 to-[#004d49] text-transparent bg-clip-text">Discover How You Can Make the Best Out of Your Skills,</span> Your Brand &amp; <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-transparent bg-clip-text">AI Before 2027</span>
-                </h1>
+                <div class="text-center">
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold text-slate-900 tracking-tight leading-[1.12] text-center">
+                        Stop Entering Another Year Underpaid: <span class="bg-gradient-to-r from-[#005f5a] via-teal-700 to-[#004d49] text-transparent bg-clip-text">Discover How You Can Make the Best Out of Your Skills,</span> Your Brand &amp; <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-transparent bg-clip-text">AI Before 2027</span>
+                    </h1>
+                    <svg class="mx-auto w-56 sm:w-80 h-5 mt-2 block overflow-visible" viewBox="0 0 280 22" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="headlineCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#005f5a" />
+                                <stop offset="50%" stop-color="#f59e0b" />
+                                <stop offset="100%" stop-color="#0d9488" />
+                            </linearGradient>
+                        </defs>
+                        <path class="curvy-underline-path" d="M8 14 C 55 3, 95 21, 145 11 C 195 1, 235 19, 272 8" stroke="url(#headlineCurveGrad)" stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </div>
 
                 <!-- Official Conference Flyer Graphic -->
                 <div class="rounded-3xl overflow-hidden border border-slate-200 bg-white brand-shadow">
