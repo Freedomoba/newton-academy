@@ -340,7 +340,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
 
                 <!-- PSYCHOLOGICAL RED SCARCITY NOTICE -->
                 <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 flex items-start gap-3">
-                    <span class="text-red-600 font-bold text-base leading-none mt-0.5">⚠️</span>
+                    <svg class="w-4 h-4 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
                     <div class="space-y-1">
                         <strong class="font-bold text-red-950 block">Important Allocation Policy:</strong>
                         <p class="leading-relaxed">
@@ -492,7 +492,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(accountNumber).then(() => {
                     const originalText = btn.textContent;
-                    btn.textContent = '✓ Copied!';
+                    btn.textContent = 'Copied';
                     btn.classList.add('bg-black', 'text-white');
                     setTimeout(() => {
                         btn.textContent = originalText;
@@ -506,7 +506,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                 tempInput.select();
                 document.execCommand('copy');
                 document.body.removeChild(tempInput);
-                btn.textContent = '✓ Copied!';
+                btn.textContent = 'Copied';
                 setTimeout(() => { btn.textContent = 'Copy Account'; }, 2200);
             }
         };

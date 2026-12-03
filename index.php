@@ -163,7 +163,7 @@ require_once __DIR__ . '/config.php';
                 <!-- Mobile Jump Nudge directly into Form -->
                 <div class="lg:hidden text-center pt-1">
                     <a href="#register" class="inline-flex items-center gap-2 bg-[#005f5a] hover:bg-[#004d49] text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg transition-all active:scale-95">
-                        <span>👇 Register Below in 30 Seconds (Free Pass)</span>
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg><span>Register Below in 30 Seconds (Free Pass)</span>
                     </a>
                 </div>
 
@@ -190,7 +190,7 @@ require_once __DIR__ . '/config.php';
                 <div id="tracks" class="space-y-3 pt-2">
                     <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/90 brand-shadow">
                         <div class="w-7 h-7 rounded-full bg-teal-50 text-[#005f5a] border border-teal-200 flex items-center justify-center font-bold text-xs mt-0.5 shrink-0">
-                            ✓
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         </div>
                         <div>
                             <h4 class="font-heading text-sm font-bold text-slate-900">Personal & Commercial Brand Authority</h4>
@@ -200,7 +200,7 @@ require_once __DIR__ . '/config.php';
 
                     <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/90 brand-shadow">
                         <div class="w-7 h-7 rounded-full bg-teal-50 text-[#005f5a] border border-teal-200 flex items-center justify-center font-bold text-xs mt-0.5 shrink-0">
-                            ✓
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         </div>
                         <div>
                             <h4 class="font-heading text-sm font-bold text-slate-900">Sustainable Business Growth & Pricing Power</h4>
@@ -210,7 +210,7 @@ require_once __DIR__ . '/config.php';
 
                     <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/90 brand-shadow">
                         <div class="w-7 h-7 rounded-full bg-teal-50 text-[#005f5a] border border-teal-200 flex items-center justify-center font-bold text-xs mt-0.5 shrink-0">
-                            ✓
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         </div>
                         <div>
                             <h4 class="font-heading text-sm font-bold text-slate-900">Using Artificial Intelligence to Get Ahead</h4>
@@ -427,7 +427,7 @@ require_once __DIR__ . '/config.php';
                 <!-- Card Header: Rating & Badge -->
                 <div class="flex items-center justify-between gap-2 mb-6">
                     <div class="flex items-center text-amber-500 text-sm tracking-wide">
-                        <span id="tStars">★★★★★</span>
+                        <span id="tStars"><span class="inline-flex items-center gap-0.5 text-amber-500"><svg class="w-3.5 h-3.5 fill-current inline-block" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-3.5 h-3.5 fill-current inline-block" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-3.5 h-3.5 fill-current inline-block" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-3.5 h-3.5 fill-current inline-block" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-3.5 h-3.5 fill-current inline-block" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></span></span>
                         <span id="tRating" class="text-slate-900 text-xs font-bold ml-2">5.0 / 5.0</span>
                     </div>
                     <span id="tBadge" class="text-[10px] font-semibold text-[#005f5a] bg-teal-50 border border-teal-200 px-3 py-1 rounded-full uppercase tracking-wider">

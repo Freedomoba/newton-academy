@@ -1652,7 +1652,7 @@
             setTimeout(function() {
                 if (pBar) pBar.style.width = '100%';
                 if (pPercent) pPercent.textContent = '100%';
-                if (heading) heading.innerHTML = '🎉 Congratulations, ' + candidateName + '!';
+                if (heading) heading.innerHTML = 'Congratulations, ' + candidateName + '!';
                 if (status) status.innerHTML = '<strong class="text-emerald-700">100% Full Tuition Scholarship Officially Approved!</strong><br><span class="text-xs text-slate-500">Redirecting to your official award dossier...</span>';
                 if (s3) {
                     s3.className = 'flex items-center gap-2 text-emerald-700 font-bold';
