@@ -10,14 +10,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        heading: ['Barlow Semi Condensed', 'Roboto Condensed', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -37,7 +37,7 @@
     </script>
     <style>
         body, p, li { font-family: 'Inter', sans-serif; line-height: 1.625; }
-        h1, h2, h3, h4, button, .font-heading { font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; }
+        h1, h2, h3, h4, button, .font-heading { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; }
         .brand-shadow { box-shadow: 0 20px 40px -15px rgba(0, 95, 90, 0.15); }
     </style>
     <link rel="stylesheet" href="assets/css/animations.css">
@@ -80,7 +80,7 @@
             </div>
 
             <div class="space-y-2">
-                <h1 class="text-2xl sm:text-4xl font-semibold text-slate-900 font-heading">
+                <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 font-heading">
                     Registration Confirmed, <span id="attendeeName">Delegate</span>!
                 </h1>
                 <p class="text-slate-600 text-xs sm:text-sm md:text-base max-w-xl mx-auto">
@@ -89,7 +89,7 @@
             </div>
 
             <div class="p-4 sm:p-6 rounded-2xl bg-teal-50 border border-teal-200 max-w-xl mx-auto space-y-3">
-                <h3 class="text-xs sm:text-sm md:text-base font-semibold text-[#005f5a] font-heading">Step 1: Join The Official Delegate WhatsApp Hub</h3>
+                <h3 class="text-xs sm:text-sm md:text-base font-bold text-[#005f5a] font-heading">Step 1: Join The Official Delegate WhatsApp Hub</h3>
                 <p class="text-xs sm:text-sm text-slate-600">
                     Get conference live links, speaker materials, and immediate notification when session doors open:
                 </p>
@@ -100,7 +100,7 @@
 
             <div class="border-t border-slate-200 pt-6 space-y-4">
                 <div class="p-5 rounded-2xl bg-gradient-to-r from-[#003e3b] via-[#005f5a] to-[#002f2d] text-white max-w-xl mx-auto space-y-3">
-                    <h3 class="text-lg font-semibold font-heading">
+                    <h3 class="text-lg font-bold font-heading">
                         You Have Been Pre-Screened For A 100% Tuition Scholarship
                     </h3>
                     <p class="text-xs text-teal-100">

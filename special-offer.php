@@ -10,14 +10,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        heading: ['Barlow Semi Condensed', 'Roboto Condensed', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -37,7 +37,7 @@
     </script>
     <style>
         body, p, li { font-family: 'Inter', sans-serif; line-height: 1.625; }
-        h1, h2, h3, h4, button, .font-heading { font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; }
+        h1, h2, h3, h4, button, .font-heading { font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif; }
         .brand-shadow { box-shadow: 0 20px 40px -15px rgba(0, 95, 90, 0.15); }
         .gold-glow { box-shadow: 0 0 35px rgba(229, 169, 60, 0.35); }
     </style>
@@ -96,7 +96,7 @@
 
                 <div class="space-y-2">
                     
-                    <h1 class="text-xl sm:text-3xl font-semibold tracking-tight font-heading text-white">
+                    <h1 class="text-xl sm:text-3xl font-bold tracking-tight font-heading text-white">
                         Official Academic Board Endowment &bull; 100% Full Tuition Scholarship
                     </h1>
                     <p class="text-xs sm:text-sm text-teal-100 max-w-2xl mx-auto leading-relaxed">
@@ -119,7 +119,7 @@
             <!-- 2 FLAGSHIP DIPLOMA TRACKS (SHOWN FIRST FOR MAXIMUM CONVERSION) -->
             <div class="space-y-8">
                 <div class="text-center max-w-3xl mx-auto space-y-2 border-b border-slate-200 pb-6">
-                    <h2 class="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight font-heading leading-tight">
+                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight font-heading leading-tight">
                         Two Industry-Accredited 3-Month Diploma Programs
                     </h2>
                     <p class="text-slate-600 text-xs sm:text-sm md:text-base font-sans leading-relaxed">
@@ -144,7 +144,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <h3 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
+                                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 font-heading">
                                     Digital Marketing + Applied AI
                                 </h3>
                                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -209,7 +209,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <h3 class="text-xl sm:text-2xl font-semibold text-white font-heading">
+                                <h3 class="text-xl sm:text-2xl font-bold text-white font-heading">
                                     Digital Entrepreneurship & Business Innovation
                                 </h3>
                                 <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -265,7 +265,7 @@
             <!-- ENDOWMENT BREAKDOWN (PLACED BEFORE 'WHY WE ARE AWARDING') -->
             <div class="border-t border-slate-200 pt-10 pb-6 space-y-6">
                 <div class="text-center max-w-2xl mx-auto space-y-2">
-                    <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900 font-heading">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-heading">
                         Newton Academy Foundation Endowment Breakdown
                     </h2>
                     <p class="text-slate-600 text-xs sm:text-sm">
@@ -282,7 +282,7 @@
                             <span class="text-xs text-emerald-300 font-mono">100% COVERED</span>
                         </div>
                         <div class="space-y-1">
-                            <h3 class="text-xl sm:text-2xl font-semibold font-heading text-white">Full Tuition Waiver Grant</h3>
+                            <h3 class="text-xl sm:text-2xl font-bold font-heading text-white">Full Tuition Waiver Grant</h3>
                             <p class="text-xs text-teal-100">Newton Academy Endowment Fund</p>
                         </div>
                         <div class="pt-4 border-t border-teal-600/50 flex items-baseline justify-between">
@@ -300,7 +300,7 @@
                             <span class="text-xs text-slate-950 font-bold font-mono tracking-wide">ONE-TIME FEE</span>
                         </div>
                         <div class="space-y-1">
-                            <h3 class="text-xl sm:text-2xl font-semibold font-heading text-slate-950">Admissions & Portal Evaluation</h3>
+                            <h3 class="text-xl sm:text-2xl font-bold font-heading text-slate-950">Admissions & Portal Evaluation</h3>
                             <p class="text-xs font-semibold text-slate-900/90">Tamper-proof academy verification & ID issuance</p>
                         </div>
                         <div class="pt-4 border-t border-slate-950/20 flex items-baseline justify-between">
@@ -314,7 +314,7 @@
 
 <div class="border-t border-slate-200 pt-10 pb-4 space-y-3">
                 
-                <h2 class="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight font-heading leading-tight">
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight font-heading leading-tight">
                     Why We Are Awarding 100% Full Tuition Endowments (Worth ₦200,000) To Exactly 50 Ambitious Delegates
                 </h2>
                 <p class="text-xs sm:text-sm md:text-base text-slate-600 font-sans leading-relaxed">
@@ -325,7 +325,7 @@
             <!-- INLINE NARRATIVE 1: AMINAT'S JOURNEY (SINGLE REALISTIC CLOSE SHOT) -->
             <div class="py-10 border-y border-slate-200 space-y-8">
                 <div class="max-w-3xl">
-                    <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 font-heading leading-snug">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-heading leading-snug">
                         From Hawking Boiled Corn On Campus To Earning $1,200/Month From Her Living Room
                     </h3>
                 </div>
@@ -363,7 +363,7 @@
             <!-- INLINE NARRATIVE 2: FREEDOM OBANIJESU -->
             <div class="bg-teal-50/50 border-2 border-[#005f5a]/30 rounded-3xl p-6 sm:p-10 space-y-8 my-10">
                 <div class="max-w-3xl">
-                    <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 font-heading leading-snug">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-heading leading-snug">
                         From Manual POP Ceiling Laborer Inhaling Dust To AI Product Marketer &amp; Go-To-Market Strategist
                     </h3>
                 </div>
@@ -424,7 +424,7 @@
         </div>
 
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 z-10">
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white font-heading tracking-tight leading-tight">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-heading tracking-tight leading-tight">
                 Empowering Women &amp; Girls In Tech To Lead The Global AI Economy
             </h2>
 
@@ -464,7 +464,7 @@
             <!-- 100 DOCUMENTED WRITTEN REVIEWS SLIDER -->
             <div class="border-t border-slate-200 pt-12 space-y-6">
                 <div class="text-center max-w-2xl mx-auto space-y-2">
-                    <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900 font-heading">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-heading">
                         100 Documented Fellow Reviews
                     </h2>
                     <p class="text-slate-600 text-xs sm:text-sm">
@@ -495,7 +495,7 @@
                                 OO
                             </div>
                             <div>
-                                <h4 id="tName" class="text-xs sm:text-sm font-semibold text-slate-900">Oluwaseun O.</h4>
+                                <h4 id="tName" class="font-heading text-xs sm:text-sm font-bold text-slate-900">Oluwaseun O.</h4>
                                 <p id="tRole" class="text-[11px] text-slate-500">Brand Strategist & Independent Consultant &bull; Lagos</p>
                             </div>
                         </div>
@@ -520,7 +520,7 @@
             <!-- SCHOLARSHIP APPLICATION FORM (Exactly 2 Courses in Dropdown!) -->
             <div id="scholarshipForm" class="border-t border-slate-200 pt-12 space-y-6">
                 <div class="text-center max-w-2xl mx-auto space-y-2">
-                    <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900 font-heading">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-heading">
                         Submit Your Scholarship Application
                     </h2>
                     <p class="text-slate-600 text-xs sm:text-sm">
@@ -653,7 +653,7 @@
                 
                 <!-- Left: Headline & Support Contact Action -->
                 <div class="md:col-span-7 space-y-4 text-center md:text-left">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold font-heading text-slate-950 tracking-tight leading-tight">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-slate-950 tracking-tight leading-tight">
                         Need Help? Contact us
                     </h2>
                     <p class="text-sm sm:text-base font-semibold text-slate-900 font-sans">

@@ -21,14 +21,14 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        heading: ['Barlow Semi Condensed', 'Roboto Condensed', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -48,7 +48,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
             line-height: 1.625;
         }
         h1, h2, h3, h4, button, .font-heading {
-            font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Barlow Semi Condensed', 'Roboto Condensed', sans-serif;
         }
         .brand-shadow {
             box-shadow: 0 25px 50px -15px rgba(0, 95, 90, 0.12);
@@ -114,7 +114,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                 <span class="text-xs font-bold uppercase tracking-wider text-[#005f5a] font-mono block mb-1">
                     Official Candidate Dossier &bull; Ref: <span id="awardeeAppId" class="text-slate-900"><?php echo htmlspecialchars($appId); ?></span>
                 </span>
-                <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight leading-snug">
+                <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug">
                     Finalize Your Enrolment &amp; Secure Your Seat
                 </h1>
                 <p class="text-sm text-slate-600 mt-2 font-sans">
@@ -141,7 +141,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
             <!-- Structured Two-Column Financial Ledger with Column & Row Dividers -->
             <div class="my-6 font-sans">
                 <div class="flex items-center justify-between mb-2">
-                    <h2 class="text-xs uppercase tracking-wider font-semibold text-black">
+                    <h2 class="font-heading text-xs uppercase tracking-wider font-bold text-black">
                         Official Fee Breakdown &amp; Valuation
                     </h2>
                     <span class="text-[11px] font-bold text-black bg-slate-100 px-2.5 py-1 rounded border border-slate-300">
@@ -232,7 +232,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                             <span class="text-[11px] font-bold uppercase tracking-wider text-black flex items-center gap-1.5 font-heading">
                                 Direct Bank Transfer Payment
                             </span>
-                            <h3 class="text-base sm:text-lg font-semibold text-black mt-0.5 font-heading">
+                            <h3 class="text-base sm:text-lg font-bold text-black mt-0.5 font-heading">
                                 Official Corporate Accounts
                             </h3>
                         </div>
@@ -360,7 +360,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                 
                 <!-- Left: Headline & Support Contact Action -->
                 <div class="md:col-span-7 space-y-4 text-center md:text-left">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold font-heading text-slate-950 tracking-tight leading-tight">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-slate-950 tracking-tight leading-tight">
                         Need Help? Contact us
                     </h2>
                     <p class="text-sm sm:text-base font-semibold text-slate-900 font-sans">
