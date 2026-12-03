@@ -10,14 +10,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                        heading: ['Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -37,7 +37,7 @@
     </script>
     <style>
         body, p, li { font-family: 'Inter', sans-serif; line-height: 1.625; }
-        h1, h2, h3, h4, button, .font-heading { font-family: 'Poppins', sans-serif; }
+        h1, h2, h3, h4, button, .font-heading { font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; }
         .brand-shadow { box-shadow: 0 20px 40px -15px rgba(0, 95, 90, 0.15); }
     </style>
     <link rel="stylesheet" href="assets/css/animations.css">
@@ -75,12 +75,12 @@
     <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-8">
 
         <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 brand-shadow text-center space-y-6">
-            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-black">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-bold">
                 &check;
             </div>
 
             <div class="space-y-2">
-                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 font-heading">
+                <h1 class="text-2xl sm:text-4xl font-semibold text-slate-900 font-heading">
                     Registration Confirmed, <span id="attendeeName">Delegate</span>!
                 </h1>
                 <p class="text-slate-600 text-xs sm:text-sm md:text-base max-w-xl mx-auto">
@@ -89,7 +89,7 @@
             </div>
 
             <div class="p-4 sm:p-6 rounded-2xl bg-teal-50 border border-teal-200 max-w-xl mx-auto space-y-3">
-                <h3 class="text-xs sm:text-sm md:text-base font-bold text-[#005f5a] font-heading">Step 1: Join The Official Delegate WhatsApp Hub</h3>
+                <h3 class="text-xs sm:text-sm md:text-base font-semibold text-[#005f5a] font-heading">Step 1: Join The Official Delegate WhatsApp Hub</h3>
                 <p class="text-xs sm:text-sm text-slate-600">
                     Get conference live links, speaker materials, and immediate notification when session doors open:
                 </p>
@@ -100,13 +100,13 @@
 
             <div class="border-t border-slate-200 pt-6 space-y-4">
                 <div class="p-5 rounded-2xl bg-gradient-to-r from-[#003e3b] via-[#005f5a] to-[#002f2d] text-white max-w-xl mx-auto space-y-3">
-                    <h3 class="text-lg font-bold font-heading">
+                    <h3 class="text-lg font-semibold font-heading">
                         You Have Been Pre-Screened For A 100% Tuition Scholarship
                     </h3>
                     <p class="text-xs text-teal-100">
                         Redirecting you to the Confidential Scholarship Briefing in <span id="countdown" class="font-mono text-amber-400 font-bold">15</span> seconds...
                     </p>
-                    <a id="redirectBtn" href="scholarship.php" class="inline-block px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow-md hover:brightness-105 transition-all">
+                    <a id="redirectBtn" href="scholarship.php" class="inline-block px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-md hover:brightness-105 transition-all">
                         Open Scholarship Briefing Immediately &rarr;
                     </a>
                 </div>

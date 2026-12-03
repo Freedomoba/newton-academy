@@ -21,14 +21,14 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                        heading: ['Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -48,7 +48,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
             line-height: 1.625;
         }
         h1, h2, h3, h4, button, .font-heading {
-            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         .brand-shadow {
             box-shadow: 0 25px 50px -15px rgba(0, 95, 90, 0.12);
@@ -85,7 +85,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
         <div class="max-w-4xl mx-auto flex items-center justify-center gap-2 flex-wrap">
             <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping shrink-0"></span>
             <span class="font-extrabold uppercase tracking-wider text-red-100">Seat Hold Warning:</span>
-            <span>Your 100% Scholarship (₦200,000 waiver) is held for <strong id="topTimer" class="bg-white text-red-700 px-2 py-0.5 rounded font-mono font-black tracking-wider">23:59:45</strong>. Unclaimed seats will be transferred to waitlisted applicants.</span>
+            <span>Your 100% Scholarship (₦200,000 waiver) is held for <strong id="topTimer" class="bg-white text-red-700 px-2 py-0.5 rounded font-mono font-bold tracking-wider">23:59:45</strong>. Unclaimed seats will be transferred to waitlisted applicants.</span>
         </div>
     </div>
 
@@ -114,7 +114,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                 <span class="text-xs font-bold uppercase tracking-wider text-[#005f5a] font-mono block mb-1">
                     Official Candidate Dossier &bull; Ref: <span id="awardeeAppId" class="text-slate-900"><?php echo htmlspecialchars($appId); ?></span>
                 </span>
-                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug">
+                <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight leading-snug">
                     Finalize Your Enrolment &amp; Secure Your Seat
                 </h1>
                 <p class="text-sm text-slate-600 mt-2 font-sans">
@@ -141,7 +141,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
             <!-- Structured Two-Column Financial Ledger with Column & Row Dividers -->
             <div class="my-6 font-sans">
                 <div class="flex items-center justify-between mb-2">
-                    <h2 class="text-xs uppercase tracking-wider font-bold text-black">
+                    <h2 class="text-xs uppercase tracking-wider font-semibold text-black">
                         Official Fee Breakdown &amp; Valuation
                     </h2>
                     <span class="text-[11px] font-bold text-black bg-slate-100 px-2.5 py-1 rounded border border-slate-300">
@@ -177,7 +177,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                         <div class="col-span-7 sm:col-span-8 p-3 sm:px-4 border-r border-slate-200 text-sm text-black font-bold">
                             Newton Academy 100% Tuition Endowment
                         </div>
-                        <div class="col-span-5 sm:col-span-4 p-3 sm:px-4 text-right font-mono text-sm text-black font-black">
+                        <div class="col-span-5 sm:col-span-4 p-3 sm:px-4 text-right font-mono text-sm text-black font-bold">
                             -₦200,000 <span class="hidden sm:inline text-xs font-sans font-bold text-black">(100% Waived)</span>
                         </div>
                     </div>
@@ -187,7 +187,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                         <div class="col-span-7 sm:col-span-8 p-3 sm:px-4 border-r border-slate-200 text-sm font-bold text-black">
                             Remaining Tuition Balance
                         </div>
-                        <div class="col-span-5 sm:col-span-4 p-3 sm:px-4 text-right font-mono text-sm font-black text-black">
+                        <div class="col-span-5 sm:col-span-4 p-3 sm:px-4 text-right font-mono text-sm font-bold text-black">
                             ₦0.00 <span class="text-xs font-sans font-bold text-black">(FREE)</span>
                         </div>
                     </div>
@@ -198,7 +198,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                             <span class="text-sm font-bold text-black block">One-Time Admissions &amp; Portal Evaluation Fee</span>
                             <span class="text-xs text-slate-600 block leading-tight mt-0.5">Covers student ID verification, personalized LMS access, and mentor allocation.</span>
                         </div>
-                        <div class="col-span-5 sm:col-span-4 p-3 sm:px-4 text-right font-mono text-base font-black text-black">
+                        <div class="col-span-5 sm:col-span-4 p-3 sm:px-4 text-right font-mono text-base font-bold text-black">
                             ₦20,000
                         </div>
                     </div>
@@ -206,15 +206,15 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                     <!-- Row 5: Total Amount Payable Today (Highlighted) -->
                     <div class="grid grid-cols-12 bg-slate-50 items-center border-t-2 border-slate-300">
                         <div class="col-span-7 sm:col-span-8 p-3 sm:px-4 border-r border-slate-200">
-                            <span class="text-sm sm:text-base font-black text-black block font-heading">Total Amount Payable Today</span>
+                            <span class="text-sm sm:text-base font-bold text-black block font-heading">Total Amount Payable Today</span>
                             <span class="text-xs text-red-600 font-bold flex items-center gap-1 mt-0.5">
                                 <span>Saves you ₦200,000</span>
                                 <span>&bull;</span>
-                                <span>Expires in: <span class="timerText font-mono font-black">23:59:45</span></span>
+                                <span>Expires in: <span class="timerText font-mono font-bold">23:59:45</span></span>
                             </span>
                         </div>
                         <div class="col-span-5 sm:col-span-4 p-3 sm:px-4 text-right">
-                            <span class="text-2xl sm:text-3xl font-black text-black font-mono block">₦20,000</span>
+                            <span class="text-2xl sm:text-3xl font-bold text-black font-mono block">₦20,000</span>
                         </div>
                     </div>
 
@@ -229,10 +229,10 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                     
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 border-b border-slate-200">
                         <div>
-                            <span class="text-[11px] font-black uppercase tracking-wider text-black flex items-center gap-1.5 font-heading">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-black flex items-center gap-1.5 font-heading">
                                 Direct Bank Transfer Payment
                             </span>
-                            <h3 class="text-base sm:text-lg font-black text-black mt-0.5 font-heading">
+                            <h3 class="text-base sm:text-lg font-semibold text-black mt-0.5 font-heading">
                                 Official Corporate Accounts
                             </h3>
                         </div>
@@ -243,7 +243,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
 
                     <div class="flex items-center justify-between text-xs sm:text-sm bg-slate-50 p-3 rounded-lg border border-slate-200">
                         <span class="text-slate-700 font-medium">Beneficiary Account Name:</span>
-                        <strong class="text-black font-black tracking-wide font-heading">Newton OS Limited</strong>
+                        <strong class="text-black font-bold tracking-wide font-heading">Newton OS Limited</strong>
                     </div>
 
                     <!-- Clean Bank Account List (No Nested Clutter) -->
@@ -251,12 +251,12 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                         <!-- Zenith Bank -->
                         <div class="flex items-center justify-between p-3.5 sm:p-4 rounded-lg bg-white border border-slate-300 hover:border-black transition-all">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded bg-slate-100 text-black flex items-center justify-center font-black text-xs border border-slate-300 font-mono">
+                                <div class="w-10 h-10 rounded bg-slate-100 text-black flex items-center justify-center font-bold text-xs border border-slate-300 font-mono">
                                     ZEN
                                 </div>
                                 <div>
                                     <span class="text-xs text-slate-500 font-semibold block">Zenith Bank</span>
-                                    <span class="text-base sm:text-lg font-black font-mono text-black tracking-wider">1229109189</span>
+                                    <span class="text-base sm:text-lg font-bold font-mono text-black tracking-wider">1229109189</span>
                                 </div>
                             </div>
                             <button type="button" onclick="copyAccount('1229109189', this)" class="text-xs font-bold bg-slate-100 hover:bg-black hover:text-white text-black border border-slate-300 py-2 px-3 sm:px-4 rounded transition-colors cursor-pointer flex items-center gap-1.5">
@@ -267,12 +267,12 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                         <!-- UBA -->
                         <div class="flex items-center justify-between p-3.5 sm:p-4 rounded-lg bg-white border border-slate-300 hover:border-black transition-all">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded bg-slate-100 text-black flex items-center justify-center font-black text-xs border border-slate-300 font-mono">
+                                <div class="w-10 h-10 rounded bg-slate-100 text-black flex items-center justify-center font-bold text-xs border border-slate-300 font-mono">
                                     UBA
                                 </div>
                                 <div>
                                     <span class="text-xs text-slate-500 font-semibold block">UBA (United Bank for Africa)</span>
-                                    <span class="text-base sm:text-lg font-black font-mono text-black tracking-wider">1027518730</span>
+                                    <span class="text-base sm:text-lg font-bold font-mono text-black tracking-wider">1027518730</span>
                                 </div>
                             </div>
                             <button type="button" onclick="copyAccount('1027518730', this)" class="text-xs font-bold bg-slate-100 hover:bg-black hover:text-white text-black border border-slate-300 py-2 px-3 sm:px-4 rounded transition-colors cursor-pointer flex items-center gap-1.5">
@@ -283,12 +283,12 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                         <!-- Union Bank -->
                         <div class="flex items-center justify-between p-3.5 sm:p-4 rounded-lg bg-white border border-slate-300 hover:border-black transition-all">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded bg-slate-100 text-black flex items-center justify-center font-black text-xs border border-slate-300 font-mono">
+                                <div class="w-10 h-10 rounded bg-slate-100 text-black flex items-center justify-center font-bold text-xs border border-slate-300 font-mono">
                                     UBN
                                 </div>
                                 <div>
                                     <span class="text-xs text-slate-500 font-semibold block">Union Bank</span>
-                                    <span class="text-base sm:text-lg font-black font-mono text-black tracking-wider">0204007446</span>
+                                    <span class="text-base sm:text-lg font-bold font-mono text-black tracking-wider">0204007446</span>
                                 </div>
                             </div>
                             <button type="button" onclick="copyAccount('0204007446', this)" class="text-xs font-bold bg-slate-100 hover:bg-black hover:text-white text-black border border-slate-300 py-2 px-3 sm:px-4 rounded transition-colors cursor-pointer flex items-center gap-1.5">
@@ -300,7 +300,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
 
                 <!-- 3-Step Clear Action Guide -->
                 <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-300 space-y-3">
-                    <span class="text-xs font-black uppercase tracking-wider text-black block font-heading">
+                    <span class="text-xs font-bold uppercase tracking-wider text-black block font-heading">
                         Mandatory Steps to Finalize Your Enrollment:
                     </span>
                     <ol class="space-y-3 text-xs sm:text-sm text-slate-800">
@@ -326,7 +326,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                     <button 
                         type="button" 
                         onclick="confirmBankTransfer()"
-                        class="w-full bg-black hover:bg-slate-900 text-white font-black py-4 px-6 rounded-xl text-base sm:text-lg shadow-lg active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2"
+                        class="w-full bg-black hover:bg-slate-900 text-white font-bold py-4 px-6 rounded-xl text-base sm:text-lg shadow-lg active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                         <span>I Have Transferred ₦20,000 &bull; Confirm on WhatsApp</span>
                         <span>&rarr;</span>
@@ -360,7 +360,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                 
                 <!-- Left: Headline & Support Contact Action -->
                 <div class="md:col-span-7 space-y-4 text-center md:text-left">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-slate-950 tracking-tight leading-tight">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold font-heading text-slate-950 tracking-tight leading-tight">
                         Need Help? Contact us
                     </h2>
                     <p class="text-sm sm:text-base font-semibold text-slate-900 font-sans">
@@ -378,10 +378,10 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                             </div>
                             <div>
                                 <div class="flex items-center gap-1.5">
-                                    <span class="text-[10px] font-black uppercase tracking-wider text-black bg-slate-100 px-2 py-0.5 rounded border border-slate-300">Lead Advisor</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-black bg-slate-100 px-2 py-0.5 rounded border border-slate-300">Lead Advisor</span>
                                     <span class="text-[10px] text-slate-500 font-semibold hidden sm:inline">Fast Response</span>
                                 </div>
-                                <span class="block text-sm sm:text-base font-black text-slate-950 mt-0.5">Odunayo</span>
+                                <span class="block text-sm sm:text-base font-bold text-slate-950 mt-0.5">Odunayo</span>
                                 <div class="flex items-center gap-2 mt-1">
                                     <a href="https://wa.me/2347019602639?text=Hello%20Odunayo%2C%20I%20need%20assistance%20with%20Newton%20Academy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 rounded-md shadow-sm transition-colors">
                                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -403,7 +403,7 @@ $programme = trim($_GET['programme'] ?? $_GET['track'] ?? 'Digital Marketing + A
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Student Support Lead</span>
-                                <span class="block text-sm sm:text-base font-black text-slate-900 mt-0.5">Freedom</span>
+                                <span class="block text-sm sm:text-base font-bold text-slate-900 mt-0.5">Freedom</span>
                                 <div class="flex items-center gap-2 mt-1">
                                     <a href="https://wa.me/2348053708909?text=Hello%20Freedom%2C%20I%20need%20assistance%20with%20Newton%20Academy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-md border border-emerald-300 transition-colors">
                                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>

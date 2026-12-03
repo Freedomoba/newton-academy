@@ -9,14 +9,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cabinet+Grotesk:wght@700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Cabinet Grotesk', 'Poppins', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                     }
                 }
             }
@@ -24,7 +24,7 @@
     </script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-heading { font-family: 'Cabinet Grotesk', sans-serif; }
+        .font-heading { font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif; }
         .brand-shadow { box-shadow: 0 20px 40px -15px rgba(0, 95, 90, 0.15); }
         .gold-glow { box-shadow: 0 10px 30px -8px rgba(245, 158, 11, 0.35); }
     </style>
@@ -59,7 +59,7 @@
                 <a href="scholarship.html" class="text-[11px] sm:text-xs font-bold text-[#005f5a] hover:text-[#004d49] hover:underline flex items-center gap-1 transition-colors whitespace-nowrap">
                     ← <span class="hidden sm:inline">Back to</span> <span>Scholarship Briefing</span>
                 </a>
-                <a href="#applyForm" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 text-slate-950 font-black text-[11px] sm:text-xs px-3.5 sm:px-5 py-2 rounded-full gold-glow transition-all whitespace-nowrap font-heading">
+                <a href="#applyForm" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 text-slate-950 font-bold text-[11px] sm:text-xs px-3.5 sm:px-5 py-2 rounded-full gold-glow transition-all whitespace-nowrap font-heading">
                     Apply Now
                 </a>
             </div>
@@ -77,11 +77,11 @@
                 
                 <!-- Left Column: Copy & CTAs (PERFECTLY CENTERED BUTTON TEXT) -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="text-xs sm:text-sm font-black tracking-widest uppercase text-emerald-400 font-mono">
+                    <div class="text-xs sm:text-sm font-bold tracking-widest uppercase text-emerald-400 font-mono">
                         Digital Entrepreneurship (Business Innovation)
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] font-heading text-white">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-semibold tracking-tight leading-[1.15] font-heading text-white">
                         Become a World-Class Digital Entrepreneur & Venture Founder
                     </h1>
 
@@ -90,7 +90,7 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#applyForm" class="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-slate-950 font-black text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-emerald-500/25 transition-all transform active:scale-95 text-center font-heading leading-normal">
+                        <a href="#applyForm" class="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-slate-950 font-bold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-emerald-500/25 transition-all transform active:scale-95 text-center font-heading leading-normal">
                             Enrol Now
                         </a>
                         <a href="#applyForm" class="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-xl border border-white/30 transition-all text-center font-heading leading-normal">
@@ -122,23 +122,23 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-slate-200 text-left">
                 <div class="py-3 md:py-0 md:px-4 first:pl-0">
-                    <h4 class="font-bold text-slate-900 text-sm font-heading">Beginner Friendly</h4>
+                    <h4 class="font-semibold text-slate-900 text-sm font-heading">Beginner Friendly</h4>
                     <p class="text-xs text-slate-500 mt-1">No prior experience required.</p>
                 </div>
                 <div class="py-3 md:py-0 md:px-4">
-                    <h4 class="font-bold text-slate-900 text-sm font-heading">Job Placement Support</h4>
+                    <h4 class="font-semibold text-slate-900 text-sm font-heading">Job Placement Support</h4>
                     <p class="text-xs text-slate-500 mt-1">Launch your career with internships and retainers.</p>
                 </div>
                 <div class="py-3 md:py-0 md:px-4">
-                    <h4 class="font-bold text-slate-900 text-sm font-heading">Flexible Learning</h4>
+                    <h4 class="font-semibold text-slate-900 text-sm font-heading">Flexible Learning</h4>
                     <p class="text-xs text-slate-500 mt-1">Choose to learn at a pace that fits your schedule.</p>
                 </div>
                 <div class="py-3 md:py-0 md:px-4">
-                    <h4 class="font-bold text-slate-900 text-sm font-heading">World-Class Tutors &amp; Mentorship</h4>
+                    <h4 class="font-semibold text-slate-900 text-sm font-heading">World-Class Tutors &amp; Mentorship</h4>
                     <p class="text-xs text-slate-500 mt-1">Learn directly from verified industry practitioners.</p>
                 </div>
                 <div class="py-3 md:py-0 md:px-4 last:pr-0">
-                    <h4 class="font-bold text-slate-900 text-sm font-heading">Recognised Diploma</h4>
+                    <h4 class="font-semibold text-slate-900 text-sm font-heading">Recognised Diploma</h4>
                     <p class="text-xs text-slate-500 mt-1">Earn a globally verifiable diploma certificate.</p>
                 </div>
             </div>
@@ -161,7 +161,7 @@
                 <div class="lg:col-span-7 space-y-8">
                     
                     <div class="space-y-4">
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading tracking-tight">
+                        <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900 font-heading tracking-tight">
                             Course Overview
                         </h2>
                         
@@ -178,7 +178,7 @@
                     </div>
 
                     <div class="space-y-4 pt-4 border-t border-slate-200">
-                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 font-heading tracking-tight">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading tracking-tight">
                             Learning Outcomes
                         </h3>
                         <ol class="space-y-3 text-xs sm:text-sm text-slate-700 font-sans leading-relaxed list-decimal list-outside pl-5">
@@ -220,7 +220,7 @@
 
                     <!-- Actions with Perfectly Centered Text and Equal Min-Heights -->
                     <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                        <a href="#applyForm" class="flex-1 min-h-[52px] px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-center text-sm shadow-md transition-all font-heading inline-flex items-center justify-center leading-tight">
+                        <a href="#applyForm" class="flex-1 min-h-[52px] px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-center text-sm shadow-md transition-all font-heading inline-flex items-center justify-center leading-tight">
                             Enrol Now
                         </a>
                         <a href="#applyForm" class="flex-1 min-h-[52px] px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#005f5a] font-bold text-center text-sm border-2 border-[#005f5a] transition-all font-heading inline-flex items-center justify-center leading-tight">
@@ -244,7 +244,7 @@
                 <div class="lg:col-span-7 space-y-8">
                     
                     <div>
-                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#003835] font-heading tracking-tight mb-4">
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#003835] font-heading tracking-tight mb-4">
                             Career Opportunities
                         </h2>
                         <ol class="space-y-2 text-xs sm:text-sm md:text-base text-slate-800 font-sans font-medium list-decimal list-outside pl-5 leading-relaxed">
@@ -259,7 +259,7 @@
                     </div>
 
                     <div class="pt-4 border-t border-slate-200">
-                        <h3 class="text-xl sm:text-2xl font-bold text-[#003835] font-heading tracking-tight mb-3">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-[#003835] font-heading tracking-tight mb-3">
                             Career Pathways
                         </h3>
                         <ol class="space-y-1.5 text-xs sm:text-sm md:text-base text-slate-700 font-sans font-medium list-decimal list-outside pl-5 leading-relaxed">
@@ -323,9 +323,9 @@
                                     <td class="p-3 text-right font-mono ">$172,000</td>
                                 </tr>
                             
-                                <tr class="bg-amber-50/80 font-black text-amber-950">
+                                <tr class="bg-amber-50/80 font-bold text-amber-950">
                                     <td class="p-3 text-amber-800 border-r border-slate-100 font-mono">2026 (Projected)</td>
-                                    <td class="p-3 text-right font-mono text-amber-700 font-black text-sm">$210,000+</td>
+                                    <td class="p-3 text-right font-mono text-amber-700 font-bold text-sm">$210,000+</td>
                                 </tr>
                             
                         </tbody>
@@ -345,7 +345,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 font-heading tracking-tight">
+                <h2 class="text-2xl sm:text-4xl font-semibold text-slate-900 font-heading tracking-tight">
                     The 15 Comprehensive Modules of Digital Entrepreneurship & Business Innovation
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 font-sans mt-2">
@@ -369,12 +369,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 01
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 1</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Foundations of Digital Entrepreneurship & Commercial Ideation
                             </h3>
                         </div>
@@ -427,12 +427,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 02
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 2</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Market Validation, Customer Discovery & Niche Dominance
                             </h3>
                         </div>
@@ -485,12 +485,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 03
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 3</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 High-Margin Digital Product Architecture (Info, SaaS, Services)
                             </h3>
                         </div>
@@ -543,12 +543,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 04
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 4</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Irresistible Offer Engineering & Value Stacking Psychology
                             </h3>
                         </div>
@@ -601,12 +601,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 05
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 5</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Automated Funnel Infrastructure & No-Code Web Systems
                             </h3>
                         </div>
@@ -659,12 +659,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 06
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 6</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Applied Generative AI for Solo Enterprise Operations
                             </h3>
                         </div>
@@ -717,12 +717,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 07
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 7</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Organic Traffic Engines & Authority Audience Building
                             </h3>
                         </div>
@@ -775,12 +775,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 08
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 8</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Paid Customer Acquisition for Scaled Product Sales
                             </h3>
                         </div>
@@ -833,12 +833,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 09
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 9</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Email Automation & High-LTV Customer Nurturing
                             </h3>
                         </div>
@@ -891,12 +891,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 10
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 10</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 WhatsApp Conversational Commerce & Broadcast Engines
                             </h3>
                         </div>
@@ -949,12 +949,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 11
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 11</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Global Payment Systems, Multi-Currency Banking & Taxation
                             </h3>
                         </div>
@@ -1007,12 +1007,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 12
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 11</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Outsourcing, AI Team Replacement & Standard Operating Procedures
                             </h3>
                         </div>
@@ -1065,12 +1065,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 13
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 12</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Enterprise Growth, Recurring Revenue & Community Monetization
                             </h3>
                         </div>
@@ -1123,12 +1123,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 14
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 12</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Pitch Deck Architecture, Capital Raising & Strategic Partnerships
                             </h3>
                         </div>
@@ -1181,12 +1181,12 @@
                     <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors">
                         <div class="space-y-1 pr-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#005f5a] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                     Module 15
                                 </span>
                                 <span class="text-xs font-mono font-bold text-slate-400">Week 12</span>
                             </div>
-                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 font-heading leading-snug">
+                            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900 font-heading leading-snug">
                                 Capstone Venture Launch & Commercial Defense
                             </h3>
                         </div>
@@ -1242,7 +1242,7 @@
                     <div class="relative inline-block mx-auto md:mx-0 rounded-3xl overflow-hidden border-4 border-amber-400 shadow-2xl bg-slate-900">
                         <img src="assets/images/tutor_judith_imanai.jpg" alt="Judith Imanai" class="w-full sm:w-[420px] md:w-full h-auto object-cover max-h-[560px]">
                         <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-4 text-center">
-                            <span class="block text-amber-400 text-xs font-black uppercase tracking-wider">Lead Programme Tutor</span>
+                            <span class="block text-amber-400 text-xs font-bold uppercase tracking-wider">Lead Programme Tutor</span>
                             <span class="block text-white text-sm font-bold">Judith Imanai</span>
                         </div>
                     </div>
@@ -1250,7 +1250,7 @@
 
                 <!-- Tutor Bio Column -->
                 <div class="md:col-span-6 space-y-5">
-                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-heading tracking-tight leading-tight">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white font-heading tracking-tight leading-tight">
                         Judith Imanai: Seasoned Digital Entrepreneur &amp; FinTech Leader
                     </h2>
                     
@@ -1278,7 +1278,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center mb-12">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#003835] font-heading tracking-tight">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#003835] font-heading tracking-tight">
                     Do you have worries about why you should learn with Newton Academy?
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 font-sans mt-3 max-w-2xl mx-auto">
@@ -1367,7 +1367,7 @@
                 
                 <!-- Left: Headline & Support Contact Action -->
                 <div class="md:col-span-7 space-y-4 text-center md:text-left">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-slate-950 tracking-tight leading-tight">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold font-heading text-slate-950 tracking-tight leading-tight">
                         Need Help? Contact us
                     </h2>
                     <p class="text-sm sm:text-base font-semibold text-slate-900 font-sans">
@@ -1385,10 +1385,10 @@
                             </div>
                             <div>
                                 <div class="flex items-center gap-1.5">
-                                    <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Lead Advisor</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Lead Advisor</span>
                                     <span class="text-[10px] text-slate-500 font-semibold hidden sm:inline">Fast Response</span>
                                 </div>
-                                <span class="block text-sm sm:text-base font-black text-slate-950 mt-0.5">Odunayo</span>
+                                <span class="block text-sm sm:text-base font-bold text-slate-950 mt-0.5">Odunayo</span>
                                 <div class="flex items-center gap-2 mt-1">
                                     <a href="https://wa.me/2347019602639?text=Hello%20Odunayo%2C%20I%20need%20assistance%20with%20Newton%20Academy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 rounded-md shadow-sm transition-colors">
                                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -1410,7 +1410,7 @@
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Student Support Lead</span>
-                                <span class="block text-sm sm:text-base font-black text-slate-900 mt-0.5">Freedom</span>
+                                <span class="block text-sm sm:text-base font-bold text-slate-900 mt-0.5">Freedom</span>
                                 <div class="flex items-center gap-2 mt-1">
                                     <a href="https://wa.me/2348053708909?text=Hello%20Freedom%2C%20I%20need%20assistance%20with%20Newton%20Academy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-md border border-emerald-300 transition-colors">
                                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -1460,7 +1460,7 @@
         <div class="max-w-xl mx-auto px-4 sm:px-6">
             
             <div class="text-center mb-8 space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading">
+                <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900 font-heading">
                     Apply for 100% Full Tuition Scholarship
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 font-sans">
@@ -1491,7 +1491,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" id="submitBtn" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-600 text-slate-950 font-black text-sm sm:text-base gold-glow transition-all transform active:scale-95 text-center font-heading">
+                        <button type="submit" id="submitBtn" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-600 text-slate-950 font-bold text-sm sm:text-base gold-glow transition-all transform active:scale-95 text-center font-heading">
                             Submit Application &amp; Access Award Document
                         </button>
                     </div>
@@ -1519,10 +1519,10 @@
             </div>
 
             <div class="space-y-2">
-                <span class="text-[11px] font-black uppercase tracking-widest text-[#005f5a] bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#005f5a] bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
                     Admissions Council Live Screening
                 </span>
-                <h3 id="evalModalHeading" class="text-xl sm:text-2xl font-black text-slate-900 font-heading">
+                <h3 id="evalModalHeading" class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
                     Evaluating Candidate File...
                 </h3>
                 <p id="evalModalStatus" class="text-xs sm:text-sm text-slate-600 font-sans">
