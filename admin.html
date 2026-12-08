@@ -75,11 +75,16 @@
             <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5 sm:p-4 text-xs text-amber-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
-                    <span><strong>GitHub Mirror:</strong> Real-time viewer &amp; client-side clean deduplication engine. For server-side disk writes, run <code class="bg-amber-100 px-1 py-0.5 rounded font-mono font-bold">http://localhost:3000/admin.php</code>.</span>
+                    <span><strong>Online Master Data Portal:</strong> Live Dec 2026 Ads Leads + Separated Legacy 2024 CRM Database (auto-synced snapshots).</span>
                 </div>
-                <button onclick="refreshData()" class="shrink-0 bg-amber-200/70 hover:bg-amber-200 px-3 py-1.5 rounded-lg font-bold text-amber-950 transition-colors self-end sm:self-auto">
-                    ↻ Refresh Data
-                </button>
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <a href="data/newton_master_crm_compiled.csv" download class="shrink-0 bg-[#005f5a] hover:bg-[#004b47] px-3 py-1.5 rounded-lg font-bold text-white transition-colors">
+                        Download Compiled Master CSV
+                    </a>
+                    <button onclick="refreshData()" class="shrink-0 bg-amber-200/70 hover:bg-amber-200 px-3 py-1.5 rounded-lg font-bold text-amber-950 transition-colors">
+                        Refresh Data
+                    </button>
+                </div>
             </div>
 
             <!-- STATS CARDS (Ads Campaign 2026 vs Separated Legacy CRM 2024) -->
@@ -464,12 +469,14 @@
 
         async function loadAllData() {
             try {
-                const delRes = await fetch('data/optin_leads.csv?' + Date.now());
+                let delRes = await fetch('data/live_delegates_snapshot.csv?' + Date.now());
+                if (!delRes.ok) delRes = await fetch('data/optin_leads.csv?' + Date.now());
                 if (delRes.ok) {
                     const text = await delRes.text();
                     delegatesData = parseCSV(text).reverse();
                 }
-                const schRes = await fetch('data/scholarship_applications.csv?' + Date.now());
+                let schRes = await fetch('data/live_scholarships_snapshot.csv?' + Date.now());
+                if (!schRes.ok) schRes = await fetch('data/scholarship_applications.csv?' + Date.now());
                 if (schRes.ok) {
                     const text = await schRes.text();
                     scholarshipsData = parseCSV(text).reverse();
