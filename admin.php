@@ -39,6 +39,7 @@ $isAuthenticated = !empty($_SESSION['newton_admin_auth']);
 $leadsDir = __DIR__ . '/data';
 $alertMessage = '';
 $alertType = 'success';
+$openTabOnLoad = '';
 
 // Helper to write CSV rows safely
 function writeCsvData($filePath, $header, $rows) {
@@ -440,6 +441,191 @@ if ($isAuthenticated && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['a
         } else {
             $alertMessage = "Record not found.";
             $alertType = 'error';
+        }
+    } elseif ($action === 'import_legacy_csv') {
+        $customGroup = trim($_POST['group_name'] ?? '');
+        $defaultStage = trim($_POST['default_stage'] ?? 'Unclassified');
+        if ($defaultStage === '') $defaultStage = 'Unclassified';
+
+        if (!isset($_FILES['legacy_csv']) || $_FILES['legacy_csv']['error'] !== UPLOAD_ERR_OK) {
+            $alertMessage = "Please select a valid CSV file to upload.";
+            $alertType = 'error';
+        } else {
+            $tmpPath = $_FILES['legacy_csv']['tmp_name'];
+            $origName = pathinfo($_FILES['legacy_csv']['name'] ?? 'Imported List', PATHINFO_FILENAME);
+            $fallbackGroup = $customGroup !== '' ? $customGroup : ($origName !== '' ? $origName : 'Imported CSV List');
+
+            $legacyFile = $leadsDir . '/legacy_leads.csv';
+            $legacyHeaders = ['Full Name', 'Phone', 'Email', 'Legacy Group', 'Cohort Batch', 'Stage', 'Course Interest', 'Occupation', 'Relationship Owner', 'In Dec 2026 Ads'];
+            $existingRows = readCsvData($legacyFile);
+
+            // Build lookup maps for deduplication
+            $recordsByKey = [];
+            $phoneToKey = [];
+            foreach ($existingRows as $r) {
+                $em = strtolower(trim($r['Email'] ?? ''));
+                $ph = trim($r['Phone'] ?? '');
+                $k = $em !== '' ? 'email:' . $em : ($ph !== '' ? 'phone:' . $ph : 'idx:' . count($recordsByKey));
+                $rowNorm = [];
+                foreach ($legacyHeaders as $col) {
+                    $rowNorm[$col] = $r[$col] ?? '';
+                }
+                $recordsByKey[$k] = $rowNorm;
+                if ($ph !== '') $phoneToKey[$ph] = $k;
+            }
+
+            // Build active Dec 2026 email set for overlap tagging
+            $decEmailSet = [];
+            foreach (readCsvData($leadsDir . '/optin_leads.csv') as $dRow) {
+                $de = strtolower(trim($dRow['Email'] ?? ''));
+                if ($de !== '') $decEmailSet[$de] = true;
+            }
+
+            $normalizeLegacyPhone = function ($raw) {
+                $s = trim((string)$raw);
+                if ($s === '' || in_array(strtolower($s), ['nil', 'none', 'null', 'na', 'n/a', '-'], true)) return '';
+                $digits = preg_replace('/\D+/', '', $s);
+                if (strlen($digits) < 7 || strlen($digits) > 16) return '';
+                if (strlen($digits) === 10 && in_array($digits[0], ['7', '8', '9'], true)) return '+234' . $digits;
+                if (strlen($digits) === 11 && $digits[0] === '0') return '+234' . substr($digits, 1);
+                if (substr($digits, 0, 3) === '234' && (strlen($digits) === 13 || strlen($digits) === 14)) return '+' . $digits;
+                return '+' . $digits;
+            };
+
+            $normalizeLegacyEmail = function ($raw) {
+                $s = strtolower(trim((string)$raw, " \t\n\r\0\x0B,;<>\"'()[]{}"));
+                if ($s === '' || strpos($s, '@') === false) return '';
+                $fixes = ['gmail.con' => 'gmail.com', 'gmail.om' => 'gmail.com', 'gamil.com' => 'gmail.com', 'gmial.com' => 'gmail.com', 'yahoo.con' => 'yahoo.com'];
+                [$local, $dom] = explode('@', $s, 2);
+                if (isset($fixes[$dom])) $s = $local . '@' . $fixes[$dom];
+                elseif (in_array($dom, ['gmail', 'yahoo', 'outlook', 'hotmail'], true)) $s = $local . '@' . $dom . '.com';
+                return filter_var($s, FILTER_VALIDATE_EMAIL) ? $s : '';
+            };
+
+            $added = 0;
+            $updated = 0;
+            $skipped = 0;
+
+            if (($fh = fopen($tmpPath, 'r')) !== false) {
+                $rawHeader = fgetcsv($fh);
+                $colMap = [];
+                if ($rawHeader) {
+                    foreach ($rawHeader as $idx => $hName) {
+                        $hl = strtolower(trim((string)$hName));
+                        $colMap[$idx] = $hl;
+                    }
+                }
+
+                $findIdx = function ($candidates) use ($colMap) {
+                    foreach ($candidates as $cand) {
+                        foreach ($colMap as $idx => $hl) {
+                            if ($hl === $cand) return $idx;
+                        }
+                    }
+                    foreach ($candidates as $cand) {
+                        foreach ($colMap as $idx => $hl) {
+                            if ($hl !== '' && strpos($hl, $cand) !== false) return $idx;
+                        }
+                    }
+                    return -1;
+                };
+
+                $iFull   = $findIdx(['full name', 'fullname']);
+                $iFirst  = $findIdx(['first name', 'firstname', 'name', 'column 1']);
+                $iLast   = $findIdx(['last name', 'lastname', 'other names', 'surname']);
+                $iEmail  = $findIdx(['email address', 'email']);
+                $iPhone  = $findIdx(['phone number', 'whatsapp phone', 'whatsapp number', 'phone', 'mobile']);
+                $iCohort = $findIdx(['cohort batch', 'group / cohort', 'group', 'cohort', 'date joined']);
+                $iStage  = $findIdx(['stage', 'buyer stage', 'status']);
+                $iCourse = $findIdx(['course interest', 'course interested in', 'course / track', 'programme', 'specialization']);
+                $iOcc    = $findIdx(['occupation', 'role']);
+                $iOwner  = $findIdx(['relationship owner', 'owner', 'rep']);
+
+                while (($row = fgetcsv($fh)) !== false) {
+                    if (empty($row)) continue;
+                    $fullName = $iFull >= 0 ? trim((string)($row[$iFull] ?? '')) : '';
+                    if ($fullName === '' && ($iFirst >= 0 || $iLast >= 0)) {
+                        $p1 = $iFirst >= 0 ? trim((string)($row[$iFirst] ?? '')) : '';
+                        $p2 = $iLast >= 0 ? trim((string)($row[$iLast] ?? '')) : '';
+                        $fullName = trim($p1 . ' ' . $p2);
+                    }
+                    $email = $iEmail >= 0 ? $normalizeLegacyEmail($row[$iEmail] ?? '') : '';
+                    $phone = $iPhone >= 0 ? $normalizeLegacyPhone($row[$iPhone] ?? '') : '';
+
+                    if ($email === '' && $phone === '') {
+                        $skipped++;
+                        continue;
+                    }
+                    if ($fullName === '' || in_array(strtolower($fullName), ['nil', 'none', 'null', '-'], true)) {
+                        $fullName = 'Friend';
+                    }
+
+                    $rowCohort = ($customGroup !== '') ? $customGroup : (($iCohort >= 0 && trim((string)($row[$iCohort] ?? '')) !== '') ? trim((string)$row[$iCohort]) : $fallbackGroup);
+                    $rowStage  = ($iStage >= 0 && trim((string)($row[$iStage] ?? '')) !== '') ? trim((string)$row[$iStage]) : $defaultStage;
+                    $rowCourse = $iCourse >= 0 ? trim((string)($row[$iCourse] ?? '')) : '';
+                    $rowOcc    = $iOcc >= 0 ? trim((string)($row[$iOcc] ?? '')) : '';
+                    $rowOwner  = $iOwner >= 0 ? trim((string)($row[$iOwner] ?? '')) : '';
+
+                    if ($email !== '') {
+                        $key = 'email:' . $email;
+                        if (!isset($recordsByKey[$key]) && $phone !== '' && isset($phoneToKey[$phone])) {
+                            $oldK = $phoneToKey[$phone];
+                            $recordsByKey[$key] = $recordsByKey[$oldK];
+                            unset($recordsByKey[$oldK]);
+                            $phoneToKey[$phone] = $key;
+                        }
+                    } else {
+                        $key = isset($phoneToKey[$phone]) ? $phoneToKey[$phone] : ('phone:' . $phone);
+                    }
+
+                    if (!isset($recordsByKey[$key])) {
+                        $recordsByKey[$key] = [
+                            'Full Name' => $fullName,
+                            'Phone' => $phone,
+                            'Email' => $email,
+                            'Legacy Group' => $fallbackGroup,
+                            'Cohort Batch' => $rowCohort,
+                            'Stage' => $rowStage,
+                            'Course Interest' => $rowCourse,
+                            'Occupation' => $rowOcc,
+                            'Relationship Owner' => $rowOwner,
+                            'In Dec 2026 Ads' => ($email !== '' && isset($decEmailSet[$email])) ? 'Yes' : 'No',
+                        ];
+                        $added++;
+                    } else {
+                        $cur = &$recordsByKey[$key];
+                        if ($cur['Full Name'] === 'Friend' && $fullName !== 'Friend') $cur['Full Name'] = $fullName;
+                        if ($cur['Phone'] === '' && $phone !== '') $cur['Phone'] = $phone;
+                        if ($cur['Email'] === '' && $email !== '') $cur['Email'] = $email;
+                        if ($cur['Course Interest'] === '' && $rowCourse !== '') $cur['Course Interest'] = $rowCourse;
+                        if ($cur['Occupation'] === '' && $rowOcc !== '') $cur['Occupation'] = $rowOcc;
+                        if ($cur['Relationship Owner'] === '' && $rowOwner !== '') $cur['Relationship Owner'] = $rowOwner;
+                        if ($customGroup !== '') $cur['Cohort Batch'] = $customGroup;
+                        $groups = array_filter(array_map('trim', explode('|', $cur['Legacy Group'])));
+                        if (!in_array($fallbackGroup, $groups, true)) {
+                            $groups[] = $fallbackGroup;
+                            $cur['Legacy Group'] = implode(' | ', $groups);
+                        }
+                        unset($cur);
+                        $updated++;
+                    }
+                    if ($phone !== '') $phoneToKey[$phone] = $key;
+                }
+                fclose($fh);
+            }
+
+            $outRows = [];
+            foreach ($recordsByKey as $rec) {
+                $line = [];
+                foreach ($legacyHeaders as $col) {
+                    $line[] = $rec[$col] ?? '';
+                }
+                $outRows[] = $line;
+            }
+            writeCsvData($legacyFile, $legacyHeaders, $outRows);
+            $alertMessage = "Imported into group '{$fallbackGroup}': {$added} new lead(s) added, {$updated} merged/updated, {$skipped} empty row(s) skipped.";
+            $alertType = 'success';
+            $openTabOnLoad = 'legacy';
         }
     }
 }
@@ -1177,6 +1363,37 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
             <!-- TAB 4: LEGACY CRM (2024 ISOLATED ARCHIVE)  -->
             <!-- ========================================== -->
             <div id="tab-legacy" class="hidden">
+                <!-- Import & Name Custom Legacy Group Form (100% Isolated from Ads Data, Zero Welcome Emails Fired) -->
+                <div class="p-3.5 sm:p-4 bg-white border-b border-indigo-100">
+                    <form method="POST" action="admin.php" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                        <input type="hidden" name="action" value="import_legacy_csv">
+                        <div class="sm:col-span-4">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-indigo-900 mb-1">Upload CSV File (Isolated Group Import)</label>
+                            <input type="file" name="legacy_csv" accept=".csv,text/csv" required class="w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-800 hover:file:bg-indigo-200 border border-indigo-200 rounded-xl p-1 bg-slate-50">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-indigo-900 mb-1">Group / Cohort Name</label>
+                            <input type="text" name="group_name" placeholder="e.g. Oct 2024 Bootcamp, Past Leads..." class="w-full px-3 py-2 border border-indigo-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-indigo-900 mb-1">Default Stage</label>
+                            <select name="default_stage" class="w-full px-2.5 py-2 border border-indigo-200 rounded-xl text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Unclassified">Unclassified</option>
+                                <option value="Awareness">Awareness</option>
+                                <option value="Interested">Interested</option>
+                                <option value="Deliberation">Deliberation</option>
+                                <option value="Ready to Pay">Ready to Pay</option>
+                                <option value="Nurture">Nurture</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button type="submit" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition-all active:scale-95">
+                                Import &amp; Group CSV
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
                 <!-- Group Separation Notice & Cohort/Stage Filters -->
                 <div class="p-3.5 sm:p-4 bg-indigo-50/70 border-b border-indigo-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div class="space-y-0.5">
@@ -1256,6 +1473,9 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
         const legacyData = <?php echo json_encode($legacyLeads, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '[]'; ?>;
         let legacyPage = 1;
         const LEGACY_PER_PAGE = 75;
+        <?php if (!empty($openTabOnLoad) && $openTabOnLoad === 'legacy'): ?>
+        document.addEventListener('DOMContentLoaded', () => switchTab('legacy'));
+        <?php endif; ?>
 
         // Toast Helper
         function showToast(message, isSuccess = true) {
