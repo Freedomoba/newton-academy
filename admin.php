@@ -450,7 +450,8 @@ if ($isAuthenticated && isset($_GET['export'])) {
     $fileMap = [
         'conference' => ['file' => $leadsDir . '/optin_leads.csv', 'name' => 'conference_delegates_' . date('Y-m-d') . '.csv'],
         'scholarship' => ['file' => $leadsDir . '/scholarship_applications.csv', 'name' => 'scholarship_applicants_' . date('Y-m-d') . '.csv'],
-        'enrolled' => ['file' => $leadsDir . '/enrolled_students.csv', 'name' => 'enrolled_fellows_' . date('Y-m-d') . '.csv']
+        'enrolled' => ['file' => $leadsDir . '/enrolled_students.csv', 'name' => 'enrolled_fellows_' . date('Y-m-d') . '.csv'],
+        'legacy' => ['file' => $leadsDir . '/legacy_leads.csv', 'name' => 'legacy_crm_archive_' . date('Y-m-d') . '.csv']
     ];
 
     if (isset($fileMap[$exportType]) && file_exists($fileMap[$exportType]['file'])) {
@@ -478,6 +479,23 @@ function countDuplicates($rows, $emailKey) {
 $optinLeads = $isAuthenticated ? readCsvData($leadsDir . '/optin_leads.csv') : [];
 $scholarshipApps = $isAuthenticated ? readCsvData($leadsDir . '/scholarship_applications.csv') : [];
 $enrolledStudents = $isAuthenticated ? readCsvData($leadsDir . '/enrolled_students.csv') : [];
+$legacyLeads = $isAuthenticated ? readCsvData($leadsDir . '/legacy_leads.csv') : [];
+
+$legacyCohortCounts = [];
+$legacyStageCounts = [];
+$legacyWithEmailCount = 0;
+foreach ($legacyLeads as $lRow) {
+    $cb = trim($lRow['Cohort Batch'] ?? 'Other Legacy');
+    if ($cb === '') $cb = 'Other Legacy';
+    $legacyCohortCounts[$cb] = ($legacyCohortCounts[$cb] ?? 0) + 1;
+    $st = trim($lRow['Stage'] ?? 'Unclassified');
+    if ($st === '') $st = 'Unclassified';
+    $legacyStageCounts[$st] = ($legacyStageCounts[$st] ?? 0) + 1;
+    if (!empty(trim($lRow['Email'] ?? ''))) $legacyWithEmailCount++;
+}
+arsort($legacyCohortCounts);
+arsort($legacyStageCounts);
+$totalLegacy = count($legacyLeads);
 
 $optinDuplicatesCount = countDuplicates($optinLeads, 'Email');
 $scholarshipDuplicatesCount = countDuplicates($scholarshipApps, 'Email');
@@ -602,10 +620,10 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
             </div>
         <?php endif; ?>
 
-        <!-- MOBILE-RESPONSIVE STATS (2 cols on phone, 4 on desktop) -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <!-- MOBILE-RESPONSIVE STATS (Ads Campaign 2026 vs Separated Legacy 2024 CRM) -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4">
             <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-                <div class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">Delegates</div>
+                <div class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">Dec 2026 Ads Leads</div>
                 <div id="statTotalDelegates" class="text-xl sm:text-2xl font-black text-slate-900 font-heading mt-0.5"><?php echo number_format($totalDelegates); ?></div>
                 <div class="text-[10px] text-slate-500"><?php echo $optinDuplicatesCount; ?> dupes cleaned</div>
             </div>
@@ -628,6 +646,15 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                 <div class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">Fee Pool</div>
                 <div id="statTotalRevenue" class="text-xl sm:text-2xl font-black text-slate-900 font-heading mt-0.5">₦<?php echo number_format($totalRevenue); ?></div>
                 <div class="text-[10px] text-slate-500">₦20,000 / seat verified</div>
+            </div>
+
+            <div onclick="switchTab('legacy')" class="col-span-2 lg:col-span-1 cursor-pointer bg-indigo-50/50 hover:bg-indigo-50/90 transition-colors p-3.5 sm:p-5 rounded-2xl border border-indigo-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <div class="text-[10px] sm:text-[11px] font-bold text-indigo-800 uppercase tracking-wider">Legacy CRM (2024)</div>
+                    <span class="w-2 h-2 rounded-full bg-indigo-500" aria-hidden="true"></span>
+                </div>
+                <div id="statTotalLegacy" class="text-xl sm:text-2xl font-black text-indigo-950 font-heading mt-0.5"><?php echo number_format($totalLegacy); ?></div>
+                <div class="text-[10px] text-indigo-700 font-semibold"><?php echo number_format($legacyWithEmailCount); ?> emailable &bull; Isolated Pool</div>
             </div>
         </div>
 
@@ -738,13 +765,16 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
             <div class="p-3 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl overflow-x-auto text-xs">
                     <button onclick="switchTab('delegates')" id="tabBtn-delegates" class="tab-btn active flex-1 py-2 px-3 sm:px-4 rounded-lg font-bold transition-all whitespace-nowrap text-center">
-                        Delegates (<span id="countDelegates"><?php echo $totalDelegates; ?></span>)
+                        Ads Delegates (<span id="countDelegates"><?php echo $totalDelegates; ?></span>)
                     </button>
                     <button onclick="switchTab('scholarships')" id="tabBtn-scholarships" class="tab-btn flex-1 py-2 px-3 sm:px-4 rounded-lg font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap text-center">
                         Scholarships (<span id="countScholarships"><?php echo $totalScholarships; ?></span>)
                     </button>
                     <button onclick="switchTab('enrolled')" id="tabBtn-enrolled" class="tab-btn flex-1 py-2 px-3 sm:px-4 rounded-lg font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap text-center">
                         Enrolled Paid (<span id="countEnrolled"><?php echo $totalPaid; ?></span>)
+                    </button>
+                    <button onclick="switchTab('legacy')" id="tabBtn-legacy" class="tab-btn flex-1 py-2 px-3 sm:px-4 rounded-lg font-bold text-indigo-700 hover:text-indigo-950 transition-all whitespace-nowrap text-center">
+                        Legacy CRM 2024 (<span id="countLegacy"><?php echo number_format($totalLegacy); ?></span>)
                     </button>
                 </div>
 
@@ -761,7 +791,7 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                 </div>
 
                 <!-- Origin & Status Filter Chips -->
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <div id="adsOriginFilters" class="flex flex-wrap items-center gap-1.5 text-[11px]">
                     <span class="text-slate-400 font-semibold text-[10px] uppercase tracking-wider mr-1">Origin:</span>
                     <button onclick="filterBySource('all')" class="filter-chip active px-2.5 py-1 rounded-lg font-bold border border-slate-200 bg-white hover:bg-slate-100 transition-all" data-source="all">All</button>
                     <button onclick="filterBySource('meta')" class="filter-chip px-2.5 py-1 rounded-lg font-bold border border-blue-200 bg-blue-50/40 text-blue-700 hover:bg-blue-50 transition-all" data-source="meta"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-600 inline-block shrink-0" aria-hidden="true"></span>Meta Ads</span></button>
@@ -1143,6 +1173,67 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                 </div>
             </div>
 
+            <!-- ========================================== -->
+            <!-- TAB 4: LEGACY CRM (2024 ISOLATED ARCHIVE)  -->
+            <!-- ========================================== -->
+            <div id="tab-legacy" class="hidden">
+                <!-- Group Separation Notice & Cohort/Stage Filters -->
+                <div class="p-3.5 sm:p-4 bg-indigo-50/70 border-b border-indigo-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-indigo-600 text-white">Isolated 2024 Archive</span>
+                            <span class="text-xs font-bold text-indigo-950 font-heading"><?php echo number_format($totalLegacy); ?> Past Leads &bull; Separated from Dec 2026 Meta Ads</span>
+                        </div>
+                        <p class="text-[11px] text-indigo-900/80">Grouped by historical cohort batch and buyer journey stage (`<?php echo number_format($legacyWithEmailCount); ?>` email-reachable, `<?php echo number_format($totalLegacy - $legacyWithEmailCount); ?>` WhatsApp phone-only).</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="legacyCohortFilter" onchange="legacyPage=1; renderLegacyCRM();" class="px-2.5 py-1.5 border border-indigo-200 rounded-xl text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">All Cohort Batches (<?php echo count($legacyCohortCounts); ?>)</option>
+                            <?php foreach ($legacyCohortCounts as $cName => $cCnt): ?>
+                                <option value="<?php echo htmlspecialchars($cName); ?>"><?php echo htmlspecialchars($cName . ' (' . $cCnt . ')'); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <select id="legacyStageFilter" onchange="legacyPage=1; renderLegacyCRM();" class="px-2.5 py-1.5 border border-indigo-200 rounded-xl text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">All Buyer Stages</option>
+                            <?php foreach ($legacyStageCounts as $sName => $sCnt): ?>
+                                <option value="<?php echo htmlspecialchars($sName); ?>"><?php echo htmlspecialchars($sName . ' (' . $sCnt . ')'); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pagination & Match Summary -->
+                <div class="px-4 py-2.5 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div id="legacyMatchCount" class="font-semibold text-slate-600">Loading Legacy CRM records...</div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="changeLegacyPage(-1)" id="legacyPrevBtn" class="px-3 py-1 rounded-lg border border-slate-200 font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Prev</button>
+                        <span id="legacyPageLabel" class="px-2 font-mono text-[11px] font-bold text-slate-700">Page 1</span>
+                        <button onclick="changeLegacyPage(1)" id="legacyNextBtn" class="px-3 py-1 rounded-lg border border-slate-200 font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Next</button>
+                    </div>
+                </div>
+
+                <!-- Mobile Cards -->
+                <div id="legacyMobileCards" class="block sm:hidden divide-y divide-slate-100"></div>
+
+                <!-- Desktop Table -->
+                <div class="hidden sm:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-indigo-50/40 text-indigo-950 border-b border-indigo-100 font-bold uppercase text-[10px] tracking-wider">
+                                <th class="p-3.5">Full Name</th>
+                                <th class="p-3.5">Email</th>
+                                <th class="p-3.5">Phone</th>
+                                <th class="p-3.5">Cohort Batch</th>
+                                <th class="p-3.5">Buyer Stage</th>
+                                <th class="p-3.5">Course / Role</th>
+                                <th class="p-3.5 text-right">WhatsApp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="legacyDesktopTbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
 
     </main>
@@ -1162,6 +1253,9 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
         let currentTab = 'delegates';
         let currentSourceFilter = 'all';
         let currentStatusFilter = 'all';
+        const legacyData = <?php echo json_encode($legacyLeads, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '[]'; ?>;
+        let legacyPage = 1;
+        const LEGACY_PER_PAGE = 75;
 
         // Toast Helper
         function showToast(message, isSuccess = true) {
@@ -1185,10 +1279,12 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
             document.getElementById('tab-delegates').classList.add('hidden');
             document.getElementById('tab-scholarships').classList.add('hidden');
             document.getElementById('tab-enrolled').classList.add('hidden');
+            document.getElementById('tab-legacy').classList.add('hidden');
 
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             const exportLink = document.getElementById('export-link');
             const schStatusFilters = document.getElementById('scholarshipStatusFilters');
+            const adsOriginFilters = document.getElementById('adsOriginFilters');
 
             if (tabName === 'delegates') {
                 document.getElementById('tab-delegates').classList.remove('hidden');
@@ -1196,18 +1292,30 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                 exportLink.href = 'admin.php?export=conference';
                 exportLink.textContent = 'Download Delegates CSV';
                 schStatusFilters.classList.add('hidden');
+                adsOriginFilters.classList.remove('hidden');
             } else if (tabName === 'scholarships') {
                 document.getElementById('tab-scholarships').classList.remove('hidden');
                 document.getElementById('tabBtn-scholarships').classList.add('active');
                 exportLink.href = 'admin.php?export=scholarship';
                 exportLink.textContent = 'Download Scholarships CSV';
                 schStatusFilters.classList.remove('hidden');
+                adsOriginFilters.classList.remove('hidden');
             } else if (tabName === 'enrolled') {
                 document.getElementById('tab-enrolled').classList.remove('hidden');
                 document.getElementById('tabBtn-enrolled').classList.add('active');
                 exportLink.href = 'admin.php?export=enrolled';
                 exportLink.textContent = 'Download Enrolled CSV';
                 schStatusFilters.classList.add('hidden');
+                adsOriginFilters.classList.remove('hidden');
+            } else if (tabName === 'legacy') {
+                document.getElementById('tab-legacy').classList.remove('hidden');
+                document.getElementById('tabBtn-legacy').classList.add('active');
+                exportLink.href = 'admin.php?export=legacy';
+                exportLink.textContent = 'Download Legacy CRM CSV';
+                schStatusFilters.classList.add('hidden');
+                adsOriginFilters.classList.add('hidden');
+                renderLegacyCRM();
+                return;
             }
             filterActiveTab();
         }
@@ -1216,6 +1324,12 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
         function filterActiveTab() {
             const query = (document.getElementById('liveSearchInput').value || '').toLowerCase().trim();
             document.getElementById('clearSearchBtn').classList.toggle('hidden', query.length === 0);
+
+            if (currentTab === 'legacy') {
+                legacyPage = 1;
+                renderLegacyCRM();
+                return;
+            }
 
             let selector = '';
             if (currentTab === 'delegates') selector = '.lead-card, .lead-row';
@@ -1237,6 +1351,98 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                     el.classList.add('hidden');
                 }
             });
+        }
+
+        function escHtml(v) {
+            return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function legacyWhatsAppUrl(phone, name) {
+            let digits = String(phone || '').replace(/\D/g, '');
+            if (!digits) return '';
+            if (digits.startsWith('0')) digits = '234' + digits.slice(1);
+            else if (digits.length === 10) digits = '234' + digits;
+            const first = String(name || 'Friend').trim().split(/\s+/)[0] || 'Friend';
+            const msg = `Hi ${first}, Freedom from Newton Academy here. It has been a while — how are Christmas preparations going? We are hosting our From Skill to Income 2027 Readiness Conference on Dec 19 (12pm WAT) and I wanted to personally invite you back: https://chat.whatsapp.com/IlBSRH766nc08kr2lsGaBi`;
+            return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function changeLegacyPage(delta) {
+            legacyPage = Math.max(1, legacyPage + delta);
+            renderLegacyCRM();
+        }
+
+        function renderLegacyCRM() {
+            const q = (document.getElementById('liveSearchInput').value || '').toLowerCase().trim();
+            const cohort = document.getElementById('legacyCohortFilter')?.value || '';
+            const stage = document.getElementById('legacyStageFilter')?.value || '';
+
+            const filtered = legacyData.filter(item => {
+                if (cohort && (item['Cohort Batch'] || '') !== cohort) return false;
+                if (stage && (item['Stage'] || '') !== stage) return false;
+                if (q) {
+                    const blob = [item['Full Name'], item['Email'], item['Phone'], item['Cohort Batch'], item['Stage'], item['Course Interest'], item['Legacy Group']].join(' ').toLowerCase();
+                    if (!blob.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const totalPages = Math.max(1, Math.ceil(filtered.length / LEGACY_PER_PAGE));
+            if (legacyPage > totalPages) legacyPage = totalPages;
+            const startIdx = (legacyPage - 1) * LEGACY_PER_PAGE;
+            const slice = filtered.slice(startIdx, startIdx + LEGACY_PER_PAGE);
+
+            document.getElementById('legacyMatchCount').textContent = `Showing ${slice.length} of ${filtered.length.toLocaleString()} matched legacy leads`;
+            document.getElementById('legacyPageLabel').textContent = `Page ${legacyPage} / ${totalPages}`;
+            document.getElementById('legacyPrevBtn').disabled = legacyPage <= 1;
+            document.getElementById('legacyNextBtn').disabled = legacyPage >= totalPages;
+
+            const mobileEl = document.getElementById('legacyMobileCards');
+            const tbodyEl = document.getElementById('legacyDesktopTbody');
+
+            if (!slice.length) {
+                mobileEl.innerHTML = '<div class="p-8 text-center text-xs text-slate-400">No legacy leads match this filter.</div>';
+                tbodyEl.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-xs text-slate-400">No legacy leads match this filter.</td></tr>';
+                return;
+            }
+
+            mobileEl.innerHTML = slice.map(r => {
+                const wa = legacyWhatsAppUrl(r['Phone'], r['Full Name']);
+                const st = r['Stage'] || 'Unclassified';
+                const stClass = st === 'Ready to Pay' || st === 'Enrolled / Paid' ? 'bg-emerald-100 text-emerald-800' : (st === 'Not Interested' ? 'bg-rose-100 text-rose-700' : 'bg-indigo-100 text-indigo-800');
+                return `<div class="p-4 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm font-heading">${escHtml(r['Full Name'])}</h4>
+                            <div class="text-xs text-slate-500 font-mono break-all">${r['Email'] ? escHtml(r['Email']) : '<span class="text-slate-400 italic">Phone only</span>'}</div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stClass}">${escHtml(st)}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-[10px]">
+                        <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">${escHtml(r['Cohort Batch'] || '-')}</span>
+                        ${r['Course Interest'] ? `<span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 font-semibold">${escHtml(r['Course Interest'])}</span>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                        <span class="font-mono text-slate-600">${escHtml(r['Phone'] || '-')}</span>
+                        ${wa ? `<a href="${wa}" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px]">WhatsApp Re-Engage</a>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+
+            tbodyEl.innerHTML = slice.map(r => {
+                const wa = legacyWhatsAppUrl(r['Phone'], r['Full Name']);
+                const st = r['Stage'] || 'Unclassified';
+                const stClass = st === 'Ready to Pay' || st === 'Enrolled / Paid' ? 'bg-emerald-100 text-emerald-800' : (st === 'Not Interested' ? 'bg-rose-100 text-rose-700' : 'bg-indigo-100 text-indigo-800');
+                return `<tr class="hover:bg-indigo-50/20 transition-colors">
+                    <td class="p-3.5 font-bold text-slate-900">${escHtml(r['Full Name'])}</td>
+                    <td class="p-3.5 font-mono text-slate-600">${r['Email'] ? `<a href="mailto:${escHtml(r['Email'])}" class="hover:text-[#005f5a]">${escHtml(r['Email'])}</a>` : '<span class="text-slate-400">No Email</span>'}</td>
+                    <td class="p-3.5 font-mono text-slate-700">${escHtml(r['Phone'] || '-')}</td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">${escHtml(r['Cohort Batch'] || '-')}</span></td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stClass}">${escHtml(st)}</span></td>
+                    <td class="p-3.5 text-slate-600">${escHtml(r['Course Interest'] || r['Occupation'] || '-')}</td>
+                    <td class="p-3.5 text-right">${wa ? `<a href="${wa}" target="_blank" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-[11px]">WhatsApp</a>` : '<span class="text-slate-400 text-[11px]">-</span>'}</td>
+                </tr>`;
+            }).join('');
         }
 
         function clearSearch() {
