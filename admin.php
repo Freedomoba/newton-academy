@@ -637,6 +637,7 @@ if ($isAuthenticated && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['a
             $alertMessage = "PHP cURL extension is required for remote sync.";
             $alertType = 'error';
         } else {
+            @set_time_limit(180);
             $remoteBase = 'https://apply.newtoncore.com/admin.php';
             $cookieFile = tempnam(sys_get_temp_dir(), 'nc_sync_');
             $ch = curl_init($remoteBase);
@@ -647,16 +648,17 @@ if ($isAuthenticated && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['a
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_COOKIEJAR => $cookieFile,
                 CURLOPT_COOKIEFILE => $cookieFile,
-                CURLOPT_TIMEOUT => 30,
+                CURLOPT_TIMEOUT => 45,
+                CURLOPT_CONNECTTIMEOUT => 15,
                 CURLOPT_SSL_VERIFYPEER => true,
                 CURLOPT_USERAGENT => 'NewtonAcademyAdminSync/1.0',
             ]);
             $loginResp = curl_exec($ch);
             $loginErr = curl_error($ch);
             $loginCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
 
             if ($loginResp === false || $loginCode >= 400) {
+                curl_close($ch);
                 @unlink($cookieFile);
                 $alertMessage = "Sync failed connecting to apply.newtoncore.com (HTTP {$loginCode}): {$loginErr}";
                 $alertType = 'error';
@@ -670,20 +672,15 @@ if ($isAuthenticated && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['a
                 $syncErrors = [];
 
                 foreach ($targets as $exportKey => $meta) {
-                    $chExp = curl_init($remoteBase . '?export=' . urlencode($exportKey));
-                    curl_setopt_array($chExp, [
-                        CURLOPT_RETURNTRANSFER => true,
-                        CURLOPT_FOLLOWLOCATION => true,
-                        CURLOPT_COOKIEJAR => $cookieFile,
-                        CURLOPT_COOKIEFILE => $cookieFile,
-                        CURLOPT_TIMEOUT => 30,
-                        CURLOPT_SSL_VERIFYPEER => true,
-                        CURLOPT_USERAGENT => 'NewtonAcademyAdminSync/1.0',
+                    // Reuse existing TLS/cURL handle for fast Keep-Alive export fetches
+                    curl_setopt_array($ch, [
+                        CURLOPT_URL => $remoteBase . '?export=' . urlencode($exportKey),
+                        CURLOPT_HTTPGET => true,
+                        CURLOPT_POST => false,
                     ]);
-                    $csvBody = curl_exec($chExp);
-                    $expErr = curl_error($chExp);
-                    $expCode = curl_getinfo($chExp, CURLINFO_HTTP_CODE);
-                    curl_close($chExp);
+                    $csvBody = curl_exec($ch);
+                    $expErr = curl_error($ch);
+                    $expCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
                     if ($csvBody === false || $expCode !== 200) {
                         $syncErrors[] = "{$meta['label']} (HTTP {$expCode}" . ($expErr ? ": {$expErr}" : "") . ")";
@@ -788,6 +785,7 @@ if ($isAuthenticated && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['a
                     $syncedSummary[] = "{$meta['label']}: {$rowCount}";
                 }
 
+                curl_close($ch);
                 @unlink($cookieFile);
 
                 if (empty($syncErrors)) {
