@@ -701,7 +701,79 @@ if ($isAuthenticated && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['a
                     if (!is_dir($leadsDir)) {
                         @mkdir($leadsDir, 0755, true);
                     }
-                    file_put_contents($meta['file'], $csvBody, LOCK_EX);
+
+                    // Preserve local Paid & Verified enrollments when syncing from apply.newtoncore.com
+                    $localVerifiedEnrolled = [];
+                    $localEnrPath = $leadsDir . '/enrolled_students.csv';
+                    if (file_exists($localEnrPath) && ($le = fopen($localEnrPath, 'r')) !== false) {
+                        $leHdr = fgetcsv($le);
+                        while (($lr = fgetcsv($le)) !== false) {
+                            if (empty($lr)) continue;
+                            $lrEm = strtolower(trim($lr[4] ?? ($lr[3] ?? '')));
+                            $lrSt = strtolower(trim($lr[7] ?? ''));
+                            if ($lrEm !== '' && strpos($lrSt, 'paid') !== false) {
+                                $localVerifiedEnrolled[$lrEm] = $lr;
+                            }
+                        }
+                        fclose($le);
+                    }
+
+                    if ($exportKey === 'enrolled') {
+                        $mergedEnr = [];
+                        $seenEnrEmails = [];
+                        $tmpMem = fopen('php://temp', 'r+');
+                        fwrite($tmpMem, $csvBody);
+                        rewind($tmpMem);
+                        $remHdr = fgetcsv($tmpMem) ?: ['Timestamp', 'Reference', 'Application ID', 'Full Name', 'Email', 'Programme', 'Amount Paid', 'Status'];
+                        while (($rr = fgetcsv($tmpMem)) !== false) {
+                            if (empty(array_filter($rr))) continue;
+                            $remEm = strtolower(trim($rr[4] ?? ($rr[3] ?? '')));
+                            if ($remEm !== '') $seenEnrEmails[$remEm] = true;
+                            $mergedEnr[] = $rr;
+                        }
+                        fclose($tmpMem);
+                        foreach ($localVerifiedEnrolled as $lem => $lrow) {
+                            if (!isset($seenEnrEmails[$lem])) {
+                                $mergedEnr[] = $lrow;
+                            }
+                        }
+                        writeCsvData($meta['file'], $remHdr, $mergedEnr);
+                    } elseif ($exportKey === 'scholarship' && !empty($localVerifiedEnrolled)) {
+                        $mergedSch = [];
+                        $tmpMem = fopen('php://temp', 'r+');
+                        fwrite($tmpMem, $csvBody);
+                        rewind($tmpMem);
+                        $schHdr = fgetcsv($tmpMem) ?: ['Timestamp', 'Application ID', 'Full Name', 'Email', 'Phone', 'Programme', 'Scholarship Scheme', 'Payment Status', 'Source', 'Location'];
+                        while (($rr = fgetcsv($tmpMem)) !== false) {
+                            if (empty(array_filter($rr))) continue;
+                            $remEm = strtolower(trim($rr[3] ?? ''));
+                            if ($remEm !== '' && isset($localVerifiedEnrolled[$remEm])) {
+                                while (count($rr) < 8) $rr[] = '';
+                                $rr[7] = 'Paid & Verified';
+                            }
+                            $mergedSch[] = $rr;
+                        }
+                        fclose($tmpMem);
+                        writeCsvData($meta['file'], $schHdr, $mergedSch);
+                    } elseif ($exportKey === 'conference' && !empty($localVerifiedEnrolled)) {
+                        $mergedConf = [];
+                        $tmpMem = fopen('php://temp', 'r+');
+                        fwrite($tmpMem, $csvBody);
+                        rewind($tmpMem);
+                        $confHdr = fgetcsv($tmpMem) ?: ['Timestamp', 'Full Name', 'Email', 'Phone', 'IP Address', 'Source', 'Location'];
+                        while (($rr = fgetcsv($tmpMem)) !== false) {
+                            if (empty(array_filter($rr))) continue;
+                            $remEm = strtolower(trim($rr[2] ?? ''));
+                            if ($remEm !== '' && isset($localVerifiedEnrolled[$remEm])) {
+                                continue; // Keep Paid & Verified fellows segmented out of promo opt-ins
+                            }
+                            $mergedConf[] = $rr;
+                        }
+                        fclose($tmpMem);
+                        writeCsvData($meta['file'], $confHdr, $mergedConf);
+                    } else {
+                        file_put_contents($meta['file'], $csvBody, LOCK_EX);
+                    }
 
                     $rowCount = 0;
                     if (($fp = fopen($meta['file'], 'r')) !== false) {
