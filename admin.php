@@ -627,6 +627,109 @@ if ($isAuthenticated && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['a
             $alertType = 'success';
             $openTabOnLoad = 'legacy';
         }
+
+    } elseif ($action === 'sync_from_newtoncore') {
+        $currentHost = strtolower($_SERVER['HTTP_HOST'] ?? '');
+        if (strpos($currentHost, 'apply.newtoncore.com') !== false) {
+            $alertMessage = "This workspace is already running on apply.newtoncore.com; live leads are stored locally.";
+            $alertType = 'error';
+        } elseif (!function_exists('curl_init')) {
+            $alertMessage = "PHP cURL extension is required for remote sync.";
+            $alertType = 'error';
+        } else {
+            $remoteBase = 'https://apply.newtoncore.com/admin.php';
+            $cookieFile = tempnam(sys_get_temp_dir(), 'nc_sync_');
+            $ch = curl_init($remoteBase);
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => http_build_query(['password' => ADMIN_PASSWORD]),
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_COOKIEJAR => $cookieFile,
+                CURLOPT_COOKIEFILE => $cookieFile,
+                CURLOPT_TIMEOUT => 30,
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_USERAGENT => 'NewtonAcademyAdminSync/1.0',
+            ]);
+            $loginResp = curl_exec($ch);
+            $loginErr = curl_error($ch);
+            $loginCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            if ($loginResp === false || $loginCode >= 400) {
+                @unlink($cookieFile);
+                $alertMessage = "Sync failed connecting to apply.newtoncore.com (HTTP {$loginCode}): {$loginErr}";
+                $alertType = 'error';
+            } else {
+                $targets = [
+                    'conference' => ['file' => $leadsDir . '/optin_leads.csv', 'label' => 'Dec 2026 Ads'],
+                    'scholarship' => ['file' => $leadsDir . '/scholarship_applications.csv', 'label' => 'Scholarships'],
+                    'enrolled' => ['file' => $leadsDir . '/enrolled_students.csv', 'label' => 'Enrolled'],
+                ];
+                $syncedSummary = [];
+                $syncErrors = [];
+
+                foreach ($targets as $exportKey => $meta) {
+                    $chExp = curl_init($remoteBase . '?export=' . urlencode($exportKey));
+                    curl_setopt_array($chExp, [
+                        CURLOPT_RETURNTRANSFER => true,
+                        CURLOPT_FOLLOWLOCATION => true,
+                        CURLOPT_COOKIEJAR => $cookieFile,
+                        CURLOPT_COOKIEFILE => $cookieFile,
+                        CURLOPT_TIMEOUT => 30,
+                        CURLOPT_SSL_VERIFYPEER => true,
+                        CURLOPT_USERAGENT => 'NewtonAcademyAdminSync/1.0',
+                    ]);
+                    $csvBody = curl_exec($chExp);
+                    $expErr = curl_error($chExp);
+                    $expCode = curl_getinfo($chExp, CURLINFO_HTTP_CODE);
+                    curl_close($chExp);
+
+                    if ($csvBody === false || $expCode !== 200) {
+                        $syncErrors[] = "{$meta['label']} (HTTP {$expCode}" . ($expErr ? ": {$expErr}" : "") . ")";
+                        continue;
+                    }
+
+                    $trimmed = ltrim(preg_replace('/^\xEF\xBB\xBF/', '', $csvBody));
+                    $isHtml = (stripos($trimmed, '<!doctype') !== false || stripos($trimmed, '<html') !== false);
+                    $firstLineClean = trim(str_replace('"', '', strtok($trimmed, "\r\n")));
+                    if ($trimmed === '' || $isHtml || stripos($firstLineClean, 'timestamp') !== 0) {
+                        $syncErrors[] = "{$meta['label']} (invalid CSV / auth rejected)";
+                        continue;
+                    }
+
+                    if (!is_dir($leadsDir)) {
+                        @mkdir($leadsDir, 0755, true);
+                    }
+                    file_put_contents($meta['file'], $csvBody, LOCK_EX);
+
+                    $rowCount = 0;
+                    if (($fp = fopen($meta['file'], 'r')) !== false) {
+                        fgetcsv($fp); // skip header
+                        while (($r = fgetcsv($fp)) !== false) {
+                            if (!empty(array_filter($r, function ($v) { return trim((string)$v) !== ''; }))) {
+                                $rowCount++;
+                            }
+                        }
+                        fclose($fp);
+                    }
+                    $syncedSummary[] = "{$meta['label']}: {$rowCount}";
+                }
+
+                @unlink($cookieFile);
+
+                if (empty($syncErrors)) {
+                    $alertMessage = "Synced live data from apply.newtoncore.com (" . implode(', ', $syncedSummary) . "). Legacy CRM preserved.";
+                    $alertType = 'success';
+                } elseif (!empty($syncedSummary)) {
+                    $alertMessage = "Partial sync completed (" . implode(', ', $syncedSummary) . "). Failed: " . implode('; ', $syncErrors) . ".";
+                    $alertType = 'error';
+                } else {
+                    $alertMessage = "Sync failed: " . implode('; ', $syncErrors) . ".";
+                    $alertType = 'error';
+                }
+            }
+        }
     }
 }
 
@@ -781,6 +884,14 @@ $topPlace = !empty($placeCounts) ? array_key_first($placeCounts) : 'Lagos, Niger
                 </span>
             </div>
             <div class="flex items-center gap-2">
+                <form method="POST" action="admin.php" class="inline-flex">
+                    <input type="hidden" name="action" value="sync_from_newtoncore">
+                    <button type="submit" title="Pull latest opt-ins, scholarships, and enrollments from apply.newtoncore.com" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-indigo-200 hover:text-white bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-400/30 px-2.5 py-1.5 rounded-lg transition-colors">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span class="hidden sm:inline">Sync Live Leads</span>
+                        <span class="sm:hidden">Sync</span>
+                    </button>
+                </form>
                 <a href="index.html" target="_blank" class="text-[11px] sm:text-xs text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/10 transition-colors">
                     Live Site
                 </a>
